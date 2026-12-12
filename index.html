@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>video24d_rsi · Live Agent Dashboard (GitHub Pages)</title>
+<style>
+  :root {
+    --bg: #0b0f17; --panel: #131926; --panel2: #1a2233; --border: #263147;
+    --text: #e6edf7; --muted: #8b9bb4; --accent: #4da3ff;
+    --green: #34d399; --red: #f87171; --amber: #fbbf24; --purple: #a78bfa; --cyan: #22d3ee;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header {
+    position: sticky; top: 0; z-index: 20; background: rgba(11,15,23,0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+  }
+  .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  select, button { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  button.active { border-color: var(--accent); color: var(--accent); }
+  .kpis { display: flex; gap: 10px; flex-wrap: wrap; padding: 12px 20px 0; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; min-width: 135px; }
+  .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi .val { font-size: 18px; font-weight: 700; margin-top: 3px; }
+  .gpus { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 20px 0; }
+  .gpu { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 11px; min-width: 112px; }
+  .bar { height: 5px; background: #1f2a40; border-radius: 4px; margin-top: 4px; overflow: hidden; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--accent)); }
+  .layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; padding: 16px 20px 40px; align-items: start; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+  .card-h { padding: 11px 15px; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 13px; display: flex; justify-content: space-between; align-items: center; background: var(--panel2); }
+  .timeline { padding: 14px; display: flex; flex-direction: column; gap: 12px; max-height: 82vh; overflow-y: auto; }
+  .step-box { border: 1px solid var(--border); border-radius: 10px; background: #0f1522; padding: 12px 14px; }
+  .step-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .b-plan { background: rgba(167,139,250,0.18); color: var(--purple); border: 1px solid rgba(167,139,250,0.4); }
+  .b-inspect { background: rgba(34,211,238,0.16); color: var(--cyan); border: 1px solid rgba(34,211,238,0.35); }
+  .b-code { background: rgba(251,191,36,0.16); color: var(--amber); border: 1px solid rgba(251,191,36,0.35); }
+  .b-train { background: rgba(77,163,255,0.16); color: var(--accent); border: 1px solid rgba(77,163,255,0.35); }
+  .b-pass { background: rgba(52,211,153,0.18); color: var(--green); border: 1px solid rgba(52,211,153,0.45); }
+  .b-reject { background: rgba(248,113,113,0.18); color: var(--red); border: 1px solid rgba(248,113,113,0.45); }
+  .prose { font-size: 13px; line-height: 1.55; color: #d6e0f0; white-space: pre-wrap; word-break: break-word; }
+  pre { background: #090d14; border: 1px solid #1e283b; border-radius: 8px; padding: 10px; font-size: 11.5px; overflow-x: auto; color: #c7d4ea; margin: 6px 0 0; max-height: 260px; }
+  details summary { cursor: pointer; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .gallery { padding: 12px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .img-card { background: #0f1522; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .img-card .cap { padding: 8px 11px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); }
+  .img-card img { width: 100%; display: block; cursor: zoom-in; background: #05070b; }
+  .logbox { padding: 10px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; line-height: 1.45; white-space: pre-wrap; max-height: 260px; overflow-y: auto; background: #090d14; color: #9fb3d1; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; z-index: 99; padding: 20px; }
+  .modal.open { display: flex; }
+  .modal img { max-width: 96vw; max-height: 94vh; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span> video24d_rsi · Live Agent Dashboard</div>
+  <div class="controls">
+    <select id="runSelect"></select>
+    <button id="btnAuto" class="active">自动刷新: 30s</button>
+    <button id="btnScroll">自动滚底: 关</button>
+    <button id="btnNow">立即刷新</button>
+  </div>
+</header>
+<div class="kpis" id="kpis"></div>
+<div class="gpus" id="gpus"></div>
+<div class="layout">
+  <div class="card">
+    <div class="card-h"><span>Agent 交互时间线（Plan → Process → Verifier，最新 60 步）</span><span id="tlMeta" style="color:var(--muted);font-weight:400"></span></div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="card-h"><span>最新视觉产物（点击放大）</span><span id="imgMeta" style="color:var(--muted);font-weight:400"></span></div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><span>实时日志尾（Live Log）</span><span id="logMeta" style="color:var(--muted);font-weight:400"></span></div>
+      <div class="logbox" id="logbox"></div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modal" onclick="this.classList.remove('open')"><img id="modalImg" src="" /></div>
+<script>
+let currentRun = "";
+let autoRefresh = true;
+let autoScroll = false;
+
+function esc(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function badgeFor(tool, res) {
+  if (tool === "record_plan") return ['b-plan', 'PLAN'];
+  if (tool === "inspect_image") return ['b-inspect', 'INSPECT'];
+  if (tool === "run_python" || tool === "synthesize_motion_field" || tool === "analyze_motion_spectrum") return ['b-code', 'CODE / SPEC'];
+  if (tool === "deliver_4d_scene") {
+    if (res && res.ok) return ['b-pass', 'VERIFIER PASS'];
+    return ['b-reject', 'VERIFIER ITERATE'];
+  }
+  return ['b-train', tool ? tool.toUpperCase() : 'THINK'];
+}
+function openZoom(src) {
+  document.getElementById("modalImg").src = src;
+  document.getElementById("modal").classList.add("open");
+}
+
+async function fetchRuns() {
+  const r = await fetch("./data/runs.json?t=" + Date.now());
+  const d = await r.json();
+  const sel = document.getElementById("runSelect");
+  const prev = currentRun;
+  sel.innerHTML = "";
+  (d.runs || []).forEach(name => {
+    const o = document.createElement("option");
+    o.value = name; o.textContent = name;
+    sel.appendChild(o);
+  });
+  if (prev && (d.runs || []).includes(prev)) currentRun = prev;
+  else if (d.runs && d.runs.length) currentRun = d.runs[0];
+  sel.value = currentRun;
+}
+
+async function refresh() {
+  if (!currentRun) return;
+  try {
+    const r = await fetch(`./data/${encodeURIComponent(currentRun)}/state.json?t=` + Date.now());
+    const d = await r.json();
+    const tr = d.trace || [];
+    const tsStr = d.published_at || "";
+
+    document.getElementById("kpis").innerHTML = [
+      ["当前步数", `Step ${d.max_step ?? 0}`],
+      ["总记录数", d.total_trace ?? tr.length],
+      ["最高 cam_0 PSNR", d.best_psnr ? `${d.best_psnr.toFixed(2)} dB` : "-"],
+      ["最新 cam_0 PSNR", d.latest_psnr ? `${d.latest_psnr.toFixed(2)} dB` : "-"],
+      ["最新外扩孔洞", d.latest_hole !== null && d.latest_hole !== undefined ? `${(d.latest_hole*100).toFixed(2)}%` : "-"],
+      ["Verifier 次数", `${d.deliver_count ?? 0} 次`],
+      ["数据同步时间", tsStr],
+    ].map(([l,v]) => `<div class="kpi"><div class="lbl">${l}</div><div class="val">${esc(v)}</div></div>`).join("");
+
+    document.getElementById("gpus").innerHTML = (d.gpus || []).map(g => {
+      const pct = Math.round((g.used_mb / Math.max(1, g.total_mb)) * 100);
+      return `<div class="gpu"><div><b>GPU ${g.id}</b> · ${g.util}%</div><div style="color:var(--muted)">${(g.used_mb/1024).toFixed(1)}/${(g.total_mb/1024).toFixed(0)} GB</div><div class="bar"><div style="width:${pct}%"></div></div></div>`;
+    }).join("");
+
+    const tl = document.getElementById("timeline");
+    document.getElementById("tlMeta").textContent = `显示最近 ${tr.length} 条 / 共 ${d.total_trace ?? tr.length} 条`;
+    tl.innerHTML = tr.map(e => {
+      if (e.tool) {
+        const [bc, bt] = badgeFor(e.tool, e.result);
+        const okTag = e.result && e.result.ok === false ? `<span style="color:var(--red);font-size:11px">✗ err</span>` : `<span style="color:var(--green);font-size:11px">✓ ok</span>`;
+        let body = "";
+        if (e.tool === "record_plan" && e.args) {
+          body = `<div class="prose"><b>目标：</b>${esc(e.args.phase_goal || "")}</div>`;
+        } else if (e.tool === "deliver_4d_scene" && e.result) {
+          const sm = e.result.source_metrics || {};
+          const em = e.result.expanded_metrics || {};
+          body = `<div class="prose"><b>cam_0:</b> ${sm.mean_psnr ?? "-"} dB | <b>hole:</b> ${em.alpha_hole_fraction ?? "-"} | <b>max_hole:</b> ${em.max_frame_hole ?? "-"}</div>`
+               + (e.result.error ? `<pre style="border-color:rgba(248,113,113,0.4);color:#fca5a5">${esc(e.result.error)}</pre>` : "");
+        } else if (e.tool === "render_4d_gaussians" && e.result) {
+          body = `<div class="prose">${esc(e.result.mode || "")} · <b>PSNR:</b> ${e.result.mean_psnr ?? "-"} (min ${e.result.min_psnr ?? "-"}) · <b>hole:</b> ${e.result.alpha_hole_fraction ?? "-"} (max ${e.result.max_frame_hole ?? "-"})</div>`;
+        } else if (e.tool === "run_python" && e.args) {
+          body = `<div class="prose">脚本: <code>${esc(e.args.script_name || "")}</code></div>`
+               + (e.args.code ? `<details><summary>展开代码 (${e.args.code.length} chars)</summary><pre>${esc(e.args.code)}</pre></details>` : "");
+        }
+        return `<div class="step-box"><div class="step-head"><span class="badge ${bc}">${bt}</span><b>Step ${e.step}</b><span style="color:var(--muted);font-size:12px">${esc(e.tool)}</span>${okTag}</div>${body}<details><summary>展开参数 & 返回</summary><pre>${esc(JSON.stringify({args:e.args,result:e.result},null,2).slice(0,2500))}</pre></details></div>`;
+      } else if (e.assistant) {
+        return `<div class="step-box"><div class="step-head"><span class="badge b-train">THOUGHT</span><b>Step ${e.step}</b></div><div class="prose">${esc(e.assistant)}</div></div>`;
+      }
+      return "";
+    }).join("");
+    if (autoScroll) tl.scrollTop = tl.scrollHeight;
+
+    const imgs = d.images || [];
+    document.getElementById("imgMeta").textContent = `${imgs.length} 张最新图`;
+    document.getElementById("gallery").innerHTML = imgs.map(im => {
+      const src = `./data/${encodeURIComponent(currentRun)}/${im.file}?v=${im.mtime}`;
+      return `<div class="img-card"><div class="cap"><span><b>${esc(im.label)}</b></span><span>${esc(im.sub || "")}</span></div><img src="${src}" loading="lazy" onclick="openZoom('${src}')" /></div>`;
+    }).join("");
+
+    document.getElementById("logMeta").textContent = d.log_name || "";
+    const lb = document.getElementById("logbox");
+    lb.textContent = d.log_tail || "";
+    lb.scrollTop = lb.scrollHeight;
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+document.getElementById("runSelect").onchange = e => { currentRun = e.target.value; refresh(); };
+document.getElementById("btnAuto").onclick = e => { autoRefresh = !autoRefresh; e.target.classList.toggle("active", autoRefresh); e.target.textContent = autoRefresh ? "自动刷新: 30s" : "自动刷新: 关"; };
+document.getElementById("btnScroll").onclick = e => { autoScroll = !autoScroll; e.target.classList.toggle("active", autoScroll); e.target.textContent = autoScroll ? "自动滚底: 开" : "自动滚底: 关"; };
+document.getElementById("btnNow").onclick = () => fetchRuns().then(refresh);
+
+fetchRuns().then(refresh);
+setInterval(() => { if (autoRefresh) refresh(); }, 30000);
+</script>
+</body>
+</html>
