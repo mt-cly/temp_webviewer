@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Video24D · RSI 实验看板</title>
+<style>
+*{box-sizing:border-box}body{--bg:#0b1017;--card:#111924;--edge:#263241;--text:#f3f6fa;--soft:#96a8ba;--mint:#7be8c0;--blue:#85bfff;--gold:#f8c475;background:var(--bg);color:var(--text);margin:0;font:14px/1.55 "Inter","Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1296px;margin:auto;padding:0 34px}
+header{border-bottom:1px solid var(--edge);background:#0f151e}header .wrap,.row,.tools,.flow,.tabs,.barTop{display:flex;align-items:center;gap:12px}
+header .wrap{height:70px}.spread{justify-content:space-between}.brand{font-weight:700;font-size:19px;letter-spacing:-.6px}.brand i{font-style:normal;color:var(--mint)}svg{flex-shrink:0}
+a,button{color:var(--soft);cursor:pointer;text-decoration:none}a:hover,button:hover{color:white}button,select{font:inherit;border:1px solid var(--edge);background:var(--card);border-radius:8px;padding:7px 12px}
+main{padding-bottom:60px}.hero{margin:30px 0 21px}.muted,small,.meta{color:var(--soft)}.meta,small{font-size:12px}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.8px}h2{font-size:16px;letter-spacing:.2px}h3{font-size:14px}
+.mono,.metric,.tag,code{font:13px/1.6 "SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+.kpis,.body{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,1fr)}section,.tile{border:1px solid var(--edge);background:var(--card);border-radius:14px;min-width:0;overflow:hidden}
+.tile{padding:17px 20px}.metric{font-size:29px;font-weight:600;line-height:1.4;letter-spacing:-1px;margin:5px 0 2px}.metric small{font-size:15px;letter-spacing:0;padding-left:5px;font-weight:400}
+.mint{color:var(--mint)}.gold{color:var(--gold)}.blue{color:var(--blue)}.tag{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;background:#1c2a36;color:#a8bacd;border-radius:6px;font-size:12px;white-space:nowrap}.live{color:var(--mint);background:#16342f}.live:before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px #61edb56f}
+.body{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);margin-top:16px;align-items:start}.stack{display:grid;gap:16px;min-width:0}
+.title{padding:16px 20px;border-bottom:1px solid var(--edge)}.inside{padding:18px 20px}
+.track{background:#243343;border-radius:5px;height:5px;overflow:hidden}.track i{background:var(--mint);display:block;height:100%;border-radius:5px}.bluebar i{background:var(--blue)}
+.flow{gap:0;align-items:stretch;overflow:auto;padding:3px 0 12px}.node{flex:auto;border:1px solid #314154;background:#141e2c;min-width:95px;border-radius:9px;padding:12px 10px}.node.here{border-color:#4caa92;background:#112d2b}.node .mono{font-weight:600}.node small{display:block;margin-top:6px}.arrow{align-self:center;color:#617787;padding:0 7px}
+.tabs button{padding:3px 9px;font-size:12px}.tabs{gap:5px}.tabs .sel{color:var(--mint);background:#18332f;border-color:#336456}
+.chip{padding:3px 8px;font-size:12px;color:#ccdae9;background:#1b2a3b;border-radius:4px;display:inline-block;margin:2px 6px 2px 0}
+.dataset{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px}.dataset .muted{font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:12px 18px;text-align:left;border-bottom:1px solid #202c3a}th{background:#14202e;color:var(--soft);font-size:12px;font-weight:400;white-space:nowrap}tr:last-child td{border-bottom:0}td:last-child,th:last-child{text-align:right}.scroll{overflow:auto;max-height:490px}
+thead{position:sticky;top:0}td code{font-size:11.5px;display:block;color:#8ea3bc;word-break:break-word}
+.call{display:grid;grid-template-columns:117px auto 29px;gap:10px;align-items:center;margin-top:12px}.call:first-child{margin-top:0}.call .mono{text-align:right}
+.desc{font-size:13px;color:#a1b3c5;margin-top:6px;line-height:1.75}.decision{padding:13px 0;border-top:1px solid var(--edge)}.decision:last-child{padding-bottom:0}
+#warning{margin-top:10px;color:var(--gold)}footer{font-size:12px;color:var(--soft);padding:22px 0}.end{margin-left:auto}.no{padding:28px 20px;color:var(--soft);font-size:13px;text-align:center}
+@media(max-width:950px){.wrap{padding:0 17px}.body{grid-template-columns:1fr}.hero{flex-wrap:wrap;gap:8px}.kpis{grid-template-columns:repeat(2,1fr)}.tools{width:100%;justify-content:space-between}.title{padding:14px 16px}.node{min-width:80px}.inside{padding:16px}.barTop{flex-wrap:wrap}}
+@media(max-width:560px){.wrap{padding:0 12px}.hero{margin:19px 0 14px}.kpis,.body,.stack{gap:10px}.body{margin-top:10px}.tile{padding:12px}.metric{font-size:23px}.brand{font-size:17px}.wide{display:none}.title{gap:6px}h1{font-size:24px}h2{font-size:15px}header .wrap{height:56px}td,th{padding:11px 9px}.tools{font-size:12px}.row{gap:8px}.node{padding:10px 7px}.arrow{padding:0 3px}.meta,small{font-size:11px}td code{font-size:10px}}
+</style></head><body>
+<header><div class="wrap"><svg width="31" height="32" viewBox="0 0 32 32" fill="none" stroke="#7be8c0" stroke-width="1.8" stroke-linejoin="round"><path d="M2 10 16 2 30 10 16 18Z" fill="#174c40"/><path d="m2 16 14 8 14-8M2 22l14 8 14-8"/><path d="m16 2v16" opacity=".55"/></svg>
+<span class="brand">Video<i>24D</i></span><span class="muted wide">/　实验看板</span><span class="tag">V31</span><a class="end" href="./index.html">旧版看板 ↗</a></div></header>
+<main class="wrap"><div id="warning" role="status"></div>
+<div class="hero row spread"><div><div class="row"><h1>重建策略演化</h1><span id="phase" class="tag">同步中</span></div><p id="info" class="mono muted"></p></div>
+<div class="tools"><small id="updated">每 30 秒检查更新</small><button id="refresh">↻　刷新</button></div></div>
+<div id="kpis" class="kpis"></div>
+<div class="body"><div class="stack">
+<section><div class="title row spread"><h2>实验进度</h2><span class="mono muted" id="scene"></span></div><div class="inside" id="flow"></div></section>
+<section><div class="title row spread"><h2>工具调用日志</h2><div class="tabs"><button id="all" class="sel">全部</button><button id="errors">未通过</button></div></div>
+<div id="logs" class="scroll"><div class="no">正在读取运行记录…</div></div></section></div>
+<div class="stack">
+<section><div class="title row spread"><h2>策略对照</h2><small id="round"></small></div><div class="inside" id="decisions"></div></section>
+<section><div class="title row spread"><h2>场景分组</h2><small>仅训练机位可用于改进</small></div><div class="inside dataset" id="sets"></div></section>
+<section><div class="title row spread"><h2>工具使用分布</h2><small id="tooltotal"></small></div><div class="inside" id="bars"></div></section>
+</div></div>
+<section style="margin-top:16px"><div class="title row spread"><h2>留出机位评测</h2><small>封存全部结果后统一评分</small></div><div id="scores" class="scroll"></div></section>
+<footer>V31 · 模型与评审规则固定　 /　原机位 PSNR 只作诊断　 /　GitHub Pages 发布可能有延迟</footer></main>
+<script>
+const $=id=>document.getElementById(id), n=v=>v==null?'—':v, esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+const phases={ready:'等待启动',evolve:'策略搜索中',paused:'已暂停',frozen:'策略已冻结',transfer:'迁移测试中',sealed:'结果已封存',complete:'评测完成',empty:'暂无实验'};
+const tools={record_plan:'制定实验计划',inspect_image:'检查图像',segment_dynamic_sam3:'分割动态区域',track_dense_4d_points:'追踪 4D 点',track_dense_vlm_anchors:'追踪语义锚点',prepare_semantic_anchors:'准备运动锚点',analyze_motion_spectrum:'分析运动频谱',synthesize_motion_field:'构造运动场',train_native_4dgs:'训练 4DGS',render_4d_gaussians:'渲染检查',run_python:'运行自编代码',audit_spacetime_matrix:'检查时空一致性',edit_native_4dgs:'调整高斯表示',inspect_gaussian_identity:'核查跨帧身份',inspect_gaussian_trajectory:'检查高斯轨迹',inspect_visibility:'检查可见性',inspect_observation_support:'检查观测支持',inspect_motion_dynamics:'分析运动',inspect_geometry:'几何诊断',inspect_optimization:'优化诊断',inspect_views:'对照多视角',run_diagnostic_experiment:'运行诊断实验',verify_intermediate:'中间验证',compare_checkpoints:'比较候选',deliver_4d_scene:'提交盲审',reflect_experiment:'记录实验结论',recall_experiments:'回顾历史实验'};
+const reasons={invalid_pairs:'配对证据不完整',lost_passes:'已通过的场景退步',identity_regressions:'跨帧共享退步',gate_regressions:'交付门槛退步',new_defects:'出现新缺陷',quality_regressions:'重建质量退步',verified_delivery_gain:'新增通过交付',multiple_defects_removed:'多项缺陷得到改善',insufficient_evidence:'增益证据不足',missing_discovery:'发现集证据不足',gain_without_active_change:'增益未发生在新策略触发的场景'};
+const groups={discovery:'发现问题',selection:'配对筛选',transfer:'迁移测试'},duration=s=>s==null?'—':s<60?s.toFixed(1)+' s':(s/60).toFixed(1)+' min';
+let data,errorsOnly=false;
+function table(head,rows,empty){
+return rows.length?'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<div class="no">'+empty+'</div>'}
+function showLogs(){let rows=(data?.active?.logs||[]).filter(l=>!errorsOnly||!l.ok);
+$('all').className=errorsOnly?'':'sel';$('errors').className=errorsOnly?'sel':'';
+$('logs').innerHTML=table(['步数','操作','结果','耗时'],rows.map(l=>['<span class="mono muted">'+l.step+'</span>',(tools[l.tool]||'工具调用')+'<code>'+esc(l.tool)+'</code>',l.ok?'<span class="mint">成功</span>':'<span class="gold">未通过</span>',duration(l.duration_s)]),errorsOnly?'最近的调用里没有未通过记录':'暂无当前试次的工具记录')}
+function render(d){
+data=d;const a=d.active||{},ds=d.decisions||[],g=Object.keys(groups),phase=d.phase,live=phase==='evolve'||phase==='transfer';
+$('phase').textContent=phases[phase]||'等待更新';$('phase').className=live?'tag live':'tag';
+$('info').textContent=[d.name,d.model].filter(Boolean).join('   ·   ');
+if(phase==='empty'){$('logs').innerHTML='<div class="no">等待创建实验</div>';return}
+const turn=a.worker_id?.match(/^r(\d+)$/)?.[1];
+$('scene').textContent=[a.scene?.toUpperCase(),turn?'第 '+turn+' 轮':a.worker_id].filter(Boolean).join('  /  ');
+const kpis=[['当前步数',n(a.step),a.scene?(groups[a.group]+' · '+a.scene):'等待新的试次'],['当前试次耗时',duration(a.elapsed_s),d.seconds?'时间预算 '+d.seconds/60+' 分钟':'步数预算 '+d.max_steps],['原机位 PSNR',a.psnr==null?'—':a.psnr.toFixed(2)+'<small>dB</small>',a.shared_fraction==null?'等待跨帧检查':'动态点跨帧共享 '+(100*a.shared_fraction).toFixed(1)+'%'],['当前试次提交',n(a.attempts),'全程已完成 '+d.completed_trials+' 次试验']];
+$('kpis').innerHTML=kpis.map(([k,v,s],i)=>'<div class="tile"><div class="muted">'+k+'</div><div class="metric '+(!i?'mint':'')+'">'+v+'</div><small>'+esc(s)+'</small></div>').join('');
+let point=phase==='complete'?4:phase==='sealed'?3:a.group?g.indexOf(a.group):phase==='frozen'?2:phase==='ready'?-1:0;
+const labels=['发现问题','配对筛选','迁移测试','独立评测'];
+$('flow').innerHTML='<div class="flow">'+labels.map((l,i)=>'<div class="node '+(point===i?'here':'')+'"><div class="mono '+(point===i?'mint':'muted')+'">0'+(i+1)+'</div><strong>'+l+'</strong><small>'+(i===point?phase==='paused'?'暂停':'当前阶段':i<point?'已完成':'待执行')+'</small></div>').join('<span class="arrow">→</span>')+'</div><div class="barTop spread"><small>单次试验预算使用</small><small>'+ (a.status==='preparing'?'准备输入':n(a.worker_id))+'</small></div><div class="track" style="margin-top:6px"><i style="width:'+ Math.min(100,100*Math.max(d.seconds?(a.elapsed_s||0)/d.seconds:0,d.max_steps?(a.step||0)/d.max_steps:0))+'%"></i></div>';
+$('round').textContent=d.rounds+' 轮计划';
+const decision=(r)=>'<div class="decision"><div class="row spread"><h3>第 '+r.round+' 轮 · '+(r.branch==='fixed_updater'?'固定改进器':r.round===1&&d.control?'共同起点':'递归组')+'</h3><b class="'+(r.promote?'mint':'gold')+'">'+(r.promote?'晋升':'保留上一代')+'</b></div><p class="desc">'+(reasons[r.reason]||'证据不足')+'　通过数 '+r.parent_passes+' → '+r.child_passes+'　触发 '+r.exposed_pairs+' 对</p><details><summary style="cursor:pointer;color:var(--blue);margin-top:6px">查看策略变化</summary>'+r.changes.map(c=>'<div class="mono">'+esc(c.field)+' · '+esc(c.old)+' → '+esc(c.new)+'</div>').join('')+'</details></div>';
+$('decisions').innerHTML='<div class="row"><span class="tag live">递归组</span>'+(d.control?'<span class="tag blue">固定改进器组</span>':'')+'</div><p class="desc" style="margin:12px 0">'+(d.control?'首轮共享发现与筛选。候选晋升后，两组继承同一套重建策略，仅递归组更新设计下一轮实验的方法。':'每轮筛选通过后，同时继承重建策略和改进策略。')+'</p>'+(ds.length?ds.slice().reverse().map(decision).join(''):'<small>尚无晋升决定</small>');
+$('sets').innerHTML=g.map(k=>'<span class="muted">'+groups[k]+'</span><div>'+d[k].map(s=>'<span class="chip">'+esc(s)+'</span>').join('')+'</div>').join('');
+const list=Object.entries(a.tools||{}).sort((x,y)=>y[1]-x[1]),total=list.reduce((s,p)=>s+p[1],0);
+$('tooltotal').textContent=total+' 次调用';
+$('bars').innerHTML=list.slice(0,7).map(([k,c])=>'<div class="call"><span>'+esc(tools[k]||k)+'</span><div class="track bluebar"><i style="width:'+c/list[0][1]*100+'%"></i></div><div class="mono">'+c+'</div></div>').join('')||'<small>暂无记录</small>';
+$('scores').innerHTML=table(['策略','交付','共同样本','mPSNR ↑','mSSIM ↑','mLPIPS ↓'],Object.entries(d.by_arm||{}).map(([k,r])=>[esc(k),r.delivered+' / '+r.trials,r.common_cases,...['mPSNR','mSSIM','mLPIPS'].map(m=>r.paired_means[m]?.toFixed(3)??'—')]),'实验期间不读取留出机位，评测完成后在这里展示各组成绩。');
+showLogs()}
+async function refresh(){
+$('refresh').disabled=true;
+try{const r=await fetch('./data/rsi.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('load');const d=await r.json();render(d);$('warning').textContent='';$('updated').textContent='发布于 '+new Date(d.updated*1000).toLocaleTimeString('zh-CN',{hour12:false})+' · 30 秒刷新'}
+catch(e){$('warning').textContent='暂时无法读取新记录，将在 30 秒后重试。'}
+finally{$('refresh').disabled=false}}
+$('all').onclick=()=>{errorsOnly=false;showLogs()};$('errors').onclick=()=>{errorsOnly=true;showLogs()};$('refresh').onclick=refresh;refresh();setInterval(refresh,30000);
+</script></body></html>
