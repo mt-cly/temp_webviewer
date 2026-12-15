@@ -30,6 +30,13 @@ table{width:100%;border-collapse:collapse;text-align:center;margin-top:10px;font
 @media(max-width:670px) and (orientation:portrait){#grid{grid-auto-flow:row;grid-auto-rows:minmax(0,1fr)}
 .cell{aspect-ratio:auto;height:clamp(116px,calc((100dvh - 184px)/var(--n)),260px)}#player:fullscreen .cell{height:auto}}
 @media(max-width:390px){main{padding:9px}section{padding:12px}.bar{gap:5px}.bar button{padding:5px 7px}}
+#gens button{min-width:106px;padding:8px}#gens small{font-size:11px;line-height:1.75}
+#strategy .pairScore{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#strategy .pairScore div{padding:10px;border-radius:10px;background:#f2f6f8}
+#strategy .pairScore b{display:block;margin-bottom:4px}
+#strategy .pairScore span{display:block;font-size:12px}
+#strategy .pairScore button{margin-top:8px;width:100%;padding:4px 0;color:#066456;font-weight:600}
+#strategy .sub{line-height:1.6}#strategy h2{font-size:16px}
 </style></head><body><main>
 <header><div><h1>4D RSI</h1><small id="stamp">正在读取实验进度…</small></div><button id="refresh">刷新</button></header>
 <p id="msg" role="status"></p>
@@ -37,6 +44,7 @@ table{width:100%;border-collapse:collapse;text-align:center;margin-top:10px;font
 <section><div class="line"><h2>进化谱系</h2><span id="phase" class="pill"></span></div>
 <nav id="gens"></nav><div id="stats"></div><div class="line"><b id="parent"></b><span id="decision" class="pill"></span></div>
 <p id="results"></p><p class="sub" id="tools"></p><p class="sub">初筛与验证均须至少 2 胜，且胜场多于负场。</p></section>
+<section id="strategy"></section>
 <section><div class="line"><h2 id="title">视频回放</h2><small id="count"></small></div>
 <select id="samples" aria-label="样本"></select><div id="modes"></div>
 <button id="open">加载回放</button>
@@ -44,7 +52,7 @@ table{width:100%;border-collapse:collapse;text-align:center;margin-top:10px;font
 <button id="toggle">播放</button><input id="seek" aria-label="进度" type="range" min="0" value="0" step="0.01" max="1">
 <span id="time">0.0 s</span><button id="speed">1×</button><button id="full">全屏</button></div></div>
 <p id="hint" class="sub"></p><div id="scores"></div>
-<p class="sub">重建指标按 PSNR / SSIM 显示，PSNR 单位为 dB。生成盲评与综合结果均相对基线。</p></section>
+<p class="sub" id="scoreNote"></p></section>
 </div><footer>约每 8 分钟同步 · 视频按需加载</footer></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -62,10 +70,38 @@ function stop(){
  for(const v of movies){v.pause();v.removeAttribute('src');v.load()}
  movies=[];current='';$('grid').replaceChildren();$('player').hidden=true;$('open').hidden=false;$('open').disabled=false;$('open').textContent='加载回放';
 }
+const isDue=x=>x.due??[3,6].includes(x.n);
+const impStatus=x=>!isDue(x)?'沿用':x.meta===true?'已晋级':x.meta===false?'未晋级':x.decision!=null?'待写入':'待评定';
+function drawStrategy(r){
+ const previous=data.rounds.slice(0,gen-1).reverse().find(x=>x.meta);
+ const name=previous?'G'+previous.n+' 策略':'初始策略';
+ const passed=r.meta??r.decision;
+ const counts=k=>r.rows.filter(t=>t.stage===k&&t.videos).length;
+ const prior=data.rounds.slice(0,gen-1).reverse().find(isDue);
+ const jump=prior?'<button data-history="'+prior.n+'">查看 G'+prior.n+' 对照</button>':'';
+ let html='<div class="line"><h2>G'+gen+' · Improver 提案器</h2><span class="pill '+(passed===false?'lost':passed===true?'':'wait')+'">'+impStatus(r)+'</span></div>'+
+  '<p>'+name+' → '+(r.meta?'G'+gen+' 新策略':isDue(r)&&r.meta==null?'待确定':name)+'</p>';
+ if(isDue(r)){
+  html+='<p class="sub">新案例 '+counts('support')+' / '+(r.support||4)+'　对照试次 '+counts('query')+' / '+5*(r.query||4)+'　'+
+    (r.meta==null&&passed!=null?(passed?'对照通过':'对照未过'):'')+'</p>';
+  const votes=r.rows.map(t=>t.vs_old?.[0]).filter(v=>v!=null);
+  if(votes.length)html+='<p>对原策略 · 生成 '+tally([1,0,-1].map(n=>votes.filter(v=>v===n).length))+
+    (r.drops?'<br><small>'+r.drops+' 场因 PSNR 与 SSIM 均下降判负</small>':'')+'</p>';
+  html+='<div class="pairScore">'+[0,1].map(i=>{
+   const k=Object.keys(groups).find(k=>k.startsWith('query.')&&k.endsWith('.'+i));
+   return '<div><b>第 '+(i+1)+' 轮提案</b>'+['vs_old','vs_parent'].map((n,j)=>
+     '<span>对'+(j?'基线':'原策略')+'　'+tally(r.tests?.[n]?.draws[i])+'</span>').join('')+
+     (k?'<button data-draw="'+i+'">同步回放</button>':'')+'</div>'
+  }).join('')+'</div><p class="sub">两轮均显示新策略的综合成绩。对每个对手至少一轮达到 2 胜且胜多于负，两轮都不能负多于胜。</p>';
+ }else html+='<div class="line"><small>本代不评，G3 / G6 评测</small>'+jump+'</div>';
+ $('strategy').innerHTML=html;
+}
 function render(){
  const r=data.rounds[gen-1];
  $('phase').textContent='G'+data.gen+' · '+stage(data.phase);
- $('gens').innerHTML=data.rounds.map(x=>'<button aria-pressed="'+(x.n===gen)+'" data-n="'+x.n+'">G'+x.n+'<small>'+outcome(x)+'</small></button>').join('');
+ $('gens').innerHTML=data.rounds.map(x=>'<button aria-pressed="'+(x.n===gen)+'" data-n="'+x.n+'">G'+x.n+'<small>求解　'+outcome(x)+'</small><small>提案　'+impStatus(x)+'</small></button>').join('');
+ const selected=$('gens').querySelector('[aria-pressed=true]');
+ if(selected)$('gens').scrollLeft=selected.offsetLeft-$('gens').offsetLeft-10;
  let last=data.rounds.slice(0,gen-1).reverse().find(x=>x.solver);
  $('parent').textContent='G'+gen+' 起点 · '+(last?'G'+last.n+' '+arm[last.finalist]:'初始版本');
  $('decision').className='pill '+(r.solver?'':r.solver===false?'lost':'wait');
@@ -73,30 +109,37 @@ function render(){
  $('stats').innerHTML=['discovery','experiment','validation'].map((s,i)=>'<div><small>'+stage(s)+'</small><b>'+
   (i===2&&r.skipped?'跳过':r.rows.filter(t=>t.stage===s&&t.videos).length+' / '+[4,12,8][i])+'</b></div>').join('');
  $('results').textContent='A　'+tally(r.a)+'　 ·　 B　'+tally(r.b)+(r.validation?'　验证 '+tally(r.validation):'');
- $('tools').textContent='GPT Image × '+r.image+'　H3 × '+r.h3+'　'+(r.meta==null?'':'提案器'+(r.meta?'晋级':'未晋级'))+
+ $('tools').textContent='GPT Image × '+r.image+'　H3 × '+r.h3+
   (gen>=4&&data.full?'　新视角全帧':'')+'　已交付 '+r.rows.filter(t=>t.videos).length+' 条';
  groups={};
  for(const t of r.rows.filter(x=>x.videos)){
   const k=t.stage+'.'+t.clip;
-  (groups[k]??=[]).push(t);
+  if(t.stage==='query'){
+   for(const i of [0,1])if(t.arm==='base'||Number(t.arm.endsWith('2'))===i)(groups[k+'.'+i]??=[]).push(t);
+  }else (groups[k]??=[]).push(t);
  }
+ for(const [k,ts] of Object.entries(groups))if(k.startsWith('query.')&&ts.every(t=>t.arm==='base'))delete groups[k];
+ drawStrategy(r);
  const order=['experiment','validation','discovery','support','query','fixed_experiment','fixed_validation','fixed_discovery'];
  const keys=Object.keys(groups).sort((a,b)=>order.indexOf(groups[a][0].stage)-order.indexOf(groups[b][0].stage)||groups[b].length-groups[a].length||a.localeCompare(b));
  if(!keys.includes(key))key=keys[0]||'';
- $('samples').replaceChildren(...keys.map(k=>{const t=groups[k][0];return new Option(stage(t.stage)+' · '+(names[t.clip]||t.clip)+' · '+groups[k].length+' 路',k)}));
+ $('samples').replaceChildren(...keys.map(k=>{const t=groups[k][0];return new Option(stage(t.stage)+(t.stage==='query'?(k.endsWith('.1')?' ②':' ①'):'')+' · '+(names[t.clip]||t.clip)+' · '+groups[k].length+' 路',k)}));
  $('samples').value=key;$('title').textContent='G'+gen+' · 视频回放';$('count').textContent=keys.length+' 组';
- if(!keys.length){stop();for(const id of ['open','modes','samples','scores'])$(id).hidden=true;$('hint').textContent='本代暂无回放，可切换到前一代。';return}
+ if(!keys.length){stop();for(const id of ['open','modes','samples','scores'])$(id).hidden=true;$('scoreNote').textContent='';$('hint').textContent='本代暂无回放，可切换到前一代。';return}
  for(const id of ['modes','samples','scores'])$(id).hidden=false;
  sample();
 }
 function rows(){return (groups[key]||[]).slice().sort((a,b)=>Object.keys(arm).indexOf(a.arm)-Object.keys(arm).indexOf(b.arm))}
 function sample(){
  const list=rows();
+ const query=list[0].stage==='query';
+ $('scoreNote').textContent='已见帧和留出帧均为 PSNR / SSIM。'+(query?'胜负按新策略对原策略 / 对基线排列。':'胜负相对基线。');
+ const result=(t,i)=>query&&t.arm.startsWith('new')?vote(t.vs_old?.[i])+' / '+vote(t.vs_parent?.[i]):vote(i?t.outcome:t.vote);
  if(!list.some(t=>t.videos[mode]))mode=list[0].videos.findIndex(Boolean);
  if(current&&current!==signature())stop();
  $('modes').innerHTML=['机位 1','机位 2','机位 3','原视角'].map((v,i)=>'<button data-mode="'+i+'" aria-pressed="'+(i===mode)+'">'+v+'</button>').join('');
  $('scores').innerHTML='<table><thead><tr><th>方案</th><th>已见帧</th><th>留出帧</th><th>生成</th><th>综合</th></tr></thead><tbody>'+list.map(t=>
- '<tr><td>'+arm[t.arm]+'</td><td>'+metric(t.obs)+'</td><td>'+metric(t.temp)+'</td><td>'+vote(t.vote)+'</td><td>'+vote(t.outcome)+'</td></tr>').join('')+'</tbody></table>';
+ '<tr><td>'+arm[t.arm]+'</td><td>'+metric(t.obs)+'</td><td>'+metric(t.temp)+'</td><td>'+result(t,0)+'</td><td>'+result(t,1)+'</td></tr>').join('')+'</tbody></table>';
  $('hint').textContent=(mode===3?'原始输入与重建 · 仅已见帧':'全场景固定机位 · 全时段')+' · '+list[0].clip;
 }
 const signature=()=>JSON.stringify([gen,key,mode,rows().map(t=>t.videos[mode])]);
@@ -163,6 +206,12 @@ function load(){
  }).catch(()=>{if(job===id){stop();$('open').textContent='视频暂未加载，点击重试'}})
 }
 $('samples').onchange=e=>{key=e.target.value;sample();load()};
+$('strategy').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.history){gen=Number(b.dataset.history);key='';stop();render();return}
+ const target=Array.from($('samples').options).find(o=>o.value.startsWith('query.')&&o.value.endsWith('.'+b.dataset.draw));
+ if(target){key=target.value;$('samples').value=key;sample();load();$('title').scrollIntoView({block:'start'})}
+};
 $('gens').onclick=e=>{const b=e.target.closest('button');if(b){gen=+b.dataset.n;key='';stop();render()}};
 $('modes').onclick=e=>{const b=e.target.closest('button');if(b){mode=+b.dataset.mode;sample();load()}};
 $('open').onclick=load;$('grid').onclick=$('toggle').onclick=()=>{if(!$('toggle').disabled)play(!playing)};
@@ -173,7 +222,7 @@ async function refresh(){
  if($('refresh').disabled)return;$('refresh').disabled=true;
  try{
   const res=await fetch('status.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error();
-  data=await res.json();if(!gen)gen=data.gen;
+  data=await res.json();if(!gen){const n=Number(new URLSearchParams(location.search).get('gen'));gen=data.rounds[n-1]?.n||data.gen}
   $('stamp').textContent='同步于 '+new Date(data.at*1000).toLocaleString('zh-CN',{hour12:false});
   $('body').hidden=false;$('msg').textContent='';render();
  }catch{$('msg').textContent='同步失败，请稍后刷新。'}finally{$('refresh').disabled=false}
