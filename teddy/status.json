@@ -1,0 +1,31 @@
+{
+  "action": "build",
+  "at": 1797412237,
+  "choice": "s004",
+  "counts": [
+    424,
+    264
+  ],
+  "items": [
+    {
+      "cams": [
+        12.8939,
+        13.6329
+      ],
+      "db": 13.1774,
+      "id": "s004",
+      "play": true,
+      "train": 16.3622
+    }
+  ],
+  "phase": "yielding_to_rsi_switch",
+  "recent": [
+    [
+      5,
+      "checkpoint",
+      true
+    ]
+  ],
+  "steps": 1,
+  "top": "s004"
+}

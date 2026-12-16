@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f6f5">
+<meta name="robots" content="noindex,nofollow">
+<title>Teddy · 单场景实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19303a;background:#f3f6f5;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:720px;margin:auto;padding:16px 14px calc(36px + env(safe-area-inset-bottom))}header,.line,.tabs,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:2px 3px 15px}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:-.5px}h2{font-size:16px}small,.sub{font-size:12px;color:#60747b}strong{font-weight:650}button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #dce4e1;border-radius:10px;padding:8px 12px}button{touch-action:manipulation}button:active{opacity:.75}button:focus-visible,select:focus-visible{outline:3px solid #65c3ae}button:disabled{opacity:.4}#refresh{padding:9px;line-height:1}svg{vertical-align:middle}section{background:white;padding:15px;border:1px solid #e0e7e4;border-radius:18px;margin-bottom:12px;box-shadow:0 2px 3px #19303a04}
+.brand{background:#10685e;color:white;width:39px;height:39px;display:grid;place-items:center;border-radius:12px}.line.start{justify-content:flex-start;gap:11px}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:20px;background:#e3f5ef;color:#096657;font-size:12px;font-weight:600}.pill:before{content:"";background:currentColor;width:7px;height:7px;border-radius:50%}.wait{background:#fff1d9;color:#915506}
+#activity{margin:10px 0 3px;font-size:17px;font-weight:650}#warning:not(:empty){background:#fff1d9;padding:8px 12px;margin-bottom:10px;border-radius:12px;color:#885114}.numbers{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid #e8edeb;padding-top:12px;gap:6px}.numbers b{font-size:22px;display:block;line-height:1.3;letter-spacing:-.7px}.green{color:#097364}
+.tabs{padding:4px;background:#edf2f1;border-radius:12px;margin:12px 0 10px;gap:4px}.tabs button{flex:1;white-space:nowrap;padding:7px 0;border:0;border-radius:9px;background:none;font-size:13px}.tabs .active{background:white;box-shadow:0 1px 4px #14262222;color:#086657;font-weight:650}#model{max-width:61%;font-size:13px}.player{border-radius:12px;overflow:hidden;background:#10212a;color:#fff}.videos{display:flex;gap:2px;background:#0d1921}.videos>div{flex:1;min-width:0;position:relative}video{width:100%;display:block;object-fit:contain;background:#0a141b;aspect-ratio:3/4;max-height:49vh}.videos label{display:block;padding:7px 10px;font-weight:600;background:#1b3240;font-size:12px;white-space:nowrap}.controls{padding:7px;gap:5px}.controls button{background:none;border:0;color:white;padding:8px;font-size:14px}.controls input{flex:1;min-width:30px;width:30%;accent-color:#67debe}.controls span{font-size:11px;color:#ecfffb}#caption{display:block;margin-top:9px}#videomsg{font-size:12px;text-align:center;background:#19303a;color:#e3f5ef}#videomsg:not(:empty){padding:10px}.player:fullscreen,.player.big{display:flex;flex-direction:column;justify-content:center;border-radius:0}.player.big{position:fixed;inset:0;z-index:50;padding-bottom:env(safe-area-inset-bottom)}.big video,:fullscreen video{max-height:calc(100dvh - 106px)}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:13px}td,th{padding:9px 0;border-bottom:1px solid #edf1f1}th{font-weight:500;color:#60747b;font-size:12px}td:first-child,th:first-child{text-align:left}td small{display:block;color:#087064;font-size:11px}#graph{margin:10px 0 6px;width:100%;display:block}#graph text{font:11px sans-serif;fill:#60747b}#graph .mark{font-weight:bold;fill:#0a7064}.note{margin:9px 0 1px;color:#61777e;font-size:12px}#log div{padding:9px 0;border-bottom:1px solid #edf1f1}#log div:last-child{border:0}#log span{font-size:12px}footer{text-align:center;padding:6px;color:#60747b;font-size:12px}footer a{color:#0b6e61;text-decoration:none}#more{width:100%;margin-top:9px;font-size:13px}
+@media(max-width:365px){main{padding:10px}section{padding:12px}.numbers b{font-size:20px}.numbers small{font-size:11px}.controls button{padding:6px}h1{font-size:19px}}
+</style>
+<main>
+<header><div class="line start"><div class="brand"><svg width="27" height="27" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9 14 3l11 6-11 6zM3 14l11 6 11-6M3 19l11 6 11-6"/></svg></div><div><h1>Teddy</h1><small>DyCheck · 单场景持续优化</small></div></div>
+<div class="line"><small id="time"></small><button id="refresh" aria-label="刷新"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6"/></svg></button></div></header>
+<div id="warning" role="status"></div>
+<section><div class="line"><span id="phase" class="pill">连接中</span><small id="step">单个 Solver</small></div>
+<p id="activity">正在获取进度…</p><p class="sub" id="hint"></p>
+<div class="numbers"><div><small>基线 · dB</small><b id="base">—</b></div><div><small>最新盲测 · dB</small><b id="last">—</b></div><div><small>最高提升 · dB</small><b class="green" id="gain">—</b></div></div></section>
+<section><div class="line"><h2>测试视角回放</h2><select id="model" aria-label="对比版本"></select></div>
+<div class="tabs"><button id="c1" class="active">机位 1</button><button id="c2">机位 2</button></div>
+<div class="player" id="player"><div class="videos" id="videos"></div><div id="videomsg"></div>
+<div class="controls"><button id="play">播放</button><input type="range" min="0" max="1" step="0.05" value="0" id="seek" aria-label="视频进度"><span id="clock">0.0 s</span><button id="speed">1×</button><button id="full">全屏</button></div></div>
+<small id="caption"></small></section>
+<section><div class="line"><h2>盲测变化</h2><small>mPSNR · dB ↑</small></div><svg id="graph" viewBox="0 0 324 125" role="img" aria-label="每次构建的盲测分数"></svg><table><thead><tr><th>构建</th><th>机位 1</th><th>机位 2</th><th>总分</th><th>比基线</th></tr></thead><tbody id="rows"></tbody></table>
+<button hidden id="more">展开全部</button>
+<p class="note" id="legend"></p><p class="note">Solver 仅看训练机位和合成诊断视角。真实测试机位由独立进程评分，结果不反馈给 Solver。</p></section>
+<section><div class="line"><h2>最近动作</h2><small>不含自动初始化</small></div><div id="log"></div></section>
+<footer>约每 3 分钟同步，发布可能延迟　<a href="../mobile/">RSI 总看板 ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), set=(id,v)=>$(id).textContent=v
+const tools={checkpoint:'记录阶段结论',edit:'修改工作区',read:'读取资料',build:'构建场景',depth:'估计深度',perceive:'分析相机与运动',solar:'生成多机位素材',run:'局部实验',inspect:'检查画面',h3_generate:'生成视频',view:'渲染新视角',gpt_image:'生成图像',segment:'分割主体',review:'诊断与规划'}
+const num=(x,n=3)=>Number.isFinite(x)?x.toFixed(n):'—', delta=x=>Math.abs(x)<.0005?'0.000':(x>0?'+':'')+num(x)
+let data,cam=1,video=[],rate=1,openRows=false,follow=true,paused=false,signature='',syncing=false
+function chart(scored){
+ const values=scored.map(a=>a.db), min=Math.min(...values),max=Math.max(...values),pad=Math.max(.15,(max-min)*.25)
+ const y=v=>94-(v-min+pad)/(max-min+2*pad)*78, x=i=>scored.length===1?176:53+242*i/(scored.length-1)
+ let html=''
+ for(const v of [min-pad,(min+max)/2,max+pad])html+='<text x="1" y="'+(y(v)+4)+'">'+num(v,2)+'</text><path d="M40 '+y(v)+'H319" stroke="#e6eceb"/>'
+ html+='<path d="M40 '+y(values[0])+'H319" stroke="#8eabb2" stroke-dasharray="4 4"/><polyline points="'+values.map((v,i)=>x(i)+','+y(v)).join(' ')+'" stroke="#0a7967" stroke-width="2.5" fill="none"/>'
+ scored.forEach((r,i)=>{let a=x(i),b=y(r.db),top=r.id===data.top
+ html+='<circle cx="'+a+'" cy="'+b+'" r="'+(top?5:3)+'" fill="'+(top?'#0a7967':'#74ad9f')+'"/>'
+ if(top)html+='<text class="mark" text-anchor="middle" x="'+a+'" y="'+(b-10)+'">'+num(r.db)+'</text>'
+ if(i===0||i===values.length-1||values.length<6)html+='<text text-anchor="middle" x="'+a+'" y="116">'+r.id+'</text>'})
+ $('graph').innerHTML=html
+}
+function table(){
+ const list=[...data.items].reverse()
+ $('rows').innerHTML=list.slice(0,openRows?Infinity:6).map(r=>{
+ const badges=[r.id==='s004'?'基线':'',data.choice===r.id?'自选':'',data.top===r.id&&data.items.filter(a=>a.db!=null).length>1?'最高':''].filter(Boolean)
+ return '<tr><td>'+r.id+'<small>'+badges.join(' · ')+'</small></td><td>'+num(r.cams?.[0],2)+'</td><td>'+num(r.cams?.[1],2)+'</td><td><strong>'+num(r.db)+'</strong></td><td class="'+(r.db>list.at(-1).db?'green':'')+'">'+(r.id==='s004'||r.db==null?'—':delta(r.db-list.at(-1).db))+'</td></tr>'}).join('')
+ $('more').hidden=list.length<=6; set('more',openRows?'收起':'展开全部 '+list.length+' 次构建')
+}
+function seek(t){for(let v of video)if(v.readyState)v.currentTime=t}
+function toggle(stop){
+ paused=stop
+ if(stop)video.forEach(v=>v.pause())
+ else{const active=video;Promise.all(active.map(v=>v.play())).catch(()=>{if(active===video)toggle(true)})}
+ set('play',paused?'播放':'暂停')
+}
+function drawVideos(){
+ const selected=data.items.find(r=>r.id===$('model').value)
+ const base=data.items[0],group=selected&&selected!==base?[base,selected]:[base]
+ const key=cam+':'+group.map(r=>r.id+r.play).join()
+ if(key===signature)return
+ signature=key
+ $('c1').classList.toggle('active',cam===1);$('c2').classList.toggle('active',cam===2)
+ video.forEach(v=>v.pause());video=[];$('videos').replaceChildren();set('videomsg','')
+ for(const row of group){
+  if(!row.play)continue
+  const pane=document.createElement('div'),label=document.createElement('label'),v=document.createElement('video')
+  label.textContent=(row===base?'基线':row.id)+' · '+num(row.cams[cam-1],2)+' dB'
+  v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.playbackRate=rate
+  v.src='v/'+row.id+'-'+cam+'.mp4'
+  v.onerror=()=>{if(video.includes(v)){set('videomsg','回放暂未加载，点右上角刷新重试');signature=''}}
+  v.onclick=()=>toggle(!paused)
+  video.push(v);pane.append(label,v);$('videos').append(pane)
+ }
+ if(!video.length){set('videomsg','正在准备静音回放');return}
+ const lead=video[0]
+ lead.onended=()=>{if(lead===video[0]){seek(0);toggle(false)}}
+ lead.ontimeupdate=()=>{
+  if(lead!==video[0]||!Number.isFinite(lead.duration))return
+  $('seek').max=lead.duration;$('seek').value=lead.currentTime;set('clock',lead.currentTime.toFixed(1)+' / '+lead.duration.toFixed(1)+' s')
+  if(video[1]?.readyState>=2&&Math.abs(video[1].currentTime-lead.currentTime)>.1)video[1].currentTime=lead.currentTime
+ }
+ set('caption','机位 '+cam+' · '+data.counts[cam-1]+' 帧 · '+(video.length>1?'左为基线，右为选中构建，同步播放':'当前仅播放基线')+' · 静音')
+ toggle(paused)
+}
+function show(){
+ const scored=data.items.filter(r=>r.db!=null),base=scored[0],top=scored.find(a=>a.id===data.top),last=scored.at(-1)
+ const wait={yielding_to_rsi_switch:'等待 RSI 切换完成',queued:'等待空闲 GPU',retry:'正在重试',stopped:'已停止',waiting_for_disk:'等待存储空间',unknown:'等待同步'}
+ const state=wait[data.phase],job=tools[data.action]||'处理场景'
+ const stale=Date.now()/1000-data.at>1500
+ $('phase').className='pill'+(state||stale?' wait':'');set('phase',stale?'同步延迟':state?'等待中':'运行中')
+ set('step',data.steps+' 次决策完成 · '+data.items.length+' 次构建')
+ set('activity',state?state+' · '+job:job+(data.phase==='gpu'?' · GPU 运行中':''))
+ set('hint',data.phase==='yielding_to_rsi_switch'?'切换完成后自动排队，继续本次构建。':'Solver 自选 '+data.choice+'　·　'+(scored.length===1?'等待第一组改进分数':'盲测最高 '+data.top+'　'+num(top.db)+' dB'))
+ set('time',new Date(data.at*1000).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})+' 同步')
+ set('base',num(base.db));set('last',scored.length>1?num(last.db):'—');set('gain',scored.length>1?delta(top.db-base.db):'—')
+ const options=data.items.filter(a=>a.play).reverse(), prev=$('model').value
+ $('model').replaceChildren(...options.map(r=>new Option(r.id==='s004'?'基线 s004':'对比 '+r.id+(r.id===data.choice?' · 自选':''),r.id)))
+ if(!follow&&options.some(a=>a.id===prev))$('model').value=prev
+ drawVideos();chart(scored);table()
+ set('legend','总分按两机位共 '+(data.counts[0]+data.counts[1])+' 帧的共视区域逐帧计算后平均。虚线为基线，保留最近四次及基线、自选、最高分的回放。')
+ $('log').innerHTML=[...data.recent].reverse().map(([n,tool,ok])=>'<div class="line"><small>第 '+n+' 步</small><strong>'+tools[tool]+'</strong><span class="'+(ok?'green':'')+'">'+(ok?'已完成':'失败')+'</span></div>').join('')||'等待首轮决策'
+}
+async function refresh(){
+ if(syncing)return
+ syncing=true;$('refresh').disabled=true
+ try{
+ const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'})
+ if(!r.ok)throw Error()
+ const next=await r.json()
+ if(!next.items.every(r=>/^s[0-9]+$/.test(r.id)))throw Error()
+ if(!data||next.at>=data.at){data=next;show()}set('warning','')
+ }catch{set('warning','暂时无法更新，请稍后刷新。')}finally{syncing=false;$('refresh').disabled=false}
+}
+$('model').onchange=()=>{follow=false;drawVideos()}
+$('c1').onclick=()=>{cam=1;drawVideos()};$('c2').onclick=()=>{cam=2;drawVideos()}
+$('refresh').onclick=refresh;$('play').onclick=()=>toggle(!paused);$('seek').oninput=e=>seek(Number(e.target.value))
+$('speed').onclick=()=>{rate=rate===1?.5:rate===.5?.25:rate===.25?2:1;video.forEach(v=>v.playbackRate=rate);set('speed',rate+'×')}
+$('full').onclick=async()=>{const p=$('player');if(document.fullscreenElement)return document.exitFullscreen()
+ if(p.requestFullscreen&&!p.classList.contains('big'))try{await p.requestFullscreen();return}catch{}
+ p.classList.toggle('big');set('full',p.classList.contains('big')?'退出':'全屏')}
+$('more').onclick=()=>{openRows=!openRows;table()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();if(!paused)toggle(false)}})
+refresh();setInterval(()=>{if(!document.hidden)refresh()},60000)
+</script></html>
