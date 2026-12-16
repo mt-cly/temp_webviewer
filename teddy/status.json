@@ -1,6 +1,6 @@
 {
-  "action": "segment",
-  "at": 1797438076,
+  "action": "review",
+  "at": 1797438501,
   "choice": "s040",
   "counts": [
     424,
@@ -148,23 +148,8 @@
       "train": 16.4503
     }
   ],
-  "phase": "gpu",
+  "phase": "thinking",
   "recent": [
-    [
-      180,
-      "record_primary_issue",
-      true
-    ],
-    [
-      181,
-      "edit",
-      true
-    ],
-    [
-      182,
-      "run",
-      true
-    ],
     [
       183,
       "build",
@@ -199,8 +184,23 @@
       189,
       "inspect",
       true
+    ],
+    [
+      190,
+      "segment",
+      true
+    ],
+    [
+      191,
+      "inspect",
+      true
+    ],
+    [
+      192,
+      "run_command",
+      true
     ]
   ],
-  "steps": 185,
+  "steps": 188,
   "top": "s106"
 }
