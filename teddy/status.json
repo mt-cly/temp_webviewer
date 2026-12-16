@@ -1,6 +1,6 @@
 {
   "action": "build",
-  "at": 1797413239,
+  "at": 1797413425,
   "choice": "s004",
   "counts": [
     424,
@@ -18,7 +18,7 @@
       "train": 16.3622
     }
   ],
-  "phase": "yielding_to_rsi_switch",
+  "phase": "gpu",
   "recent": [
     [
       5,
