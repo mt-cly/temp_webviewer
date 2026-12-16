@@ -1,6 +1,6 @@
 {
   "action": "review",
-  "at": 1797417422,
+  "at": 1797417608,
   "choice": "s004",
   "counts": [
     424,
@@ -28,6 +28,11 @@
       "train": 16.4062
     },
     {
+      "cams": [
+        12.7503,
+        13.653
+      ],
+      "db": 13.0967,
       "id": "s033",
       "play": false,
       "train": 16.3638
@@ -35,16 +40,6 @@
   ],
   "phase": "thinking",
   "recent": [
-    [
-      24,
-      "record_primary_issue",
-      true
-    ],
-    [
-      25,
-      "run_command",
-      true
-    ],
     [
       26,
       "record_primary_issue",
@@ -84,8 +79,18 @@
       33,
       "build",
       true
+    ],
+    [
+      34,
+      "record_primary_issue",
+      false
+    ],
+    [
+      35,
+      "record_primary_issue",
+      false
     ]
   ],
-  "steps": 29,
+  "steps": 31,
   "top": "s020"
 }
