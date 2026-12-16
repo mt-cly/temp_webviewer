@@ -1,6 +1,6 @@
 {
   "action": "run",
-  "at": 1797445249,
+  "at": 1797445435,
   "choice": "s040",
   "counts": [
     424,
@@ -191,16 +191,6 @@
   "phase": "cpu",
   "recent": [
     [
-      249,
-      "run_command",
-      true
-    ],
-    [
-      250,
-      "record_primary_issue",
-      true
-    ],
-    [
       251,
       "edit",
       true
@@ -239,8 +229,18 @@
       258,
       "record_primary_issue",
       true
+    ],
+    [
+      259,
+      "run",
+      true
+    ],
+    [
+      260,
+      "edit",
+      true
     ]
   ],
-  "steps": 254,
+  "steps": 256,
   "top": "s106"
 }
