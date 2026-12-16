@@ -34,7 +34,7 @@ table{width:100%;border-collapse:collapse;text-align:right;font-size:13px}td,th{
 </main>
 <script>
 const $=id=>document.getElementById(id), set=(id,v)=>$(id).textContent=v
-const tools={checkpoint:'记录阶段结论',edit:'修改工作区',read:'读取资料',build:'构建场景',depth:'估计深度',perceive:'分析相机与运动',solar:'生成多机位素材',run:'局部实验',inspect:'检查画面',h3_generate:'生成视频',view:'渲染新视角',gpt_image:'生成图像',segment:'分割主体',review:'诊断与规划'}
+const tools={run_command:'检查中间数据',record_primary_issue:'记录问题归因',checkpoint:'记录阶段结论',edit:'修改工作区',read:'读取资料',build:'构建场景',depth:'估计深度',perceive:'分析相机与运动',solar:'生成多机位素材',run:'局部实验',inspect:'检查画面',h3_generate:'生成视频',view:'渲染新视角',gpt_image:'生成图像',segment:'分割主体',review:'诊断与规划'}
 const num=(x,n=3)=>Number.isFinite(x)?x.toFixed(n):'—', delta=x=>Math.abs(x)<.0005?'0.000':(x>0?'+':'')+num(x)
 let data,cam=1,video=[],rate=1,openRows=false,follow=true,paused=false,signature='',syncing=false
 function chart(scored){
