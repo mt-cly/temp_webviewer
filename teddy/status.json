@@ -1,6 +1,6 @@
 {
   "action": "review",
-  "at": 1797414394,
+  "at": 1797414581,
   "choice": "s004",
   "counts": [
     424,
@@ -44,8 +44,23 @@
       9,
       "run",
       true
+    ],
+    [
+      10,
+      "edit",
+      true
+    ],
+    [
+      11,
+      "run",
+      true
+    ],
+    [
+      12,
+      "record_primary_issue",
+      true
     ]
   ],
-  "steps": 5,
+  "steps": 8,
   "top": "s004"
 }
