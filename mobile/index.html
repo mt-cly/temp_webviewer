@@ -43,7 +43,7 @@ table{width:100%;border-collapse:collapse;text-align:center;margin-top:10px;font
 <div id="body" hidden>
 <section><div class="line"><h2>进化谱系</h2><span id="phase" class="pill"></span></div>
 <nav id="gens"></nav><div id="stats"></div><div class="line"><b id="parent"></b><span id="decision" class="pill"></span></div>
-<p id="results"></p><div class="sub" id="tools"></div><p class="sub" id="activity"></p><p class="sub">初筛与验证均须至少 2 胜，且胜场多于负场。</p></section>
+<p id="results"></p><div class="sub" id="tools"></div><p class="sub" id="activity"></p><p class="sub">DyCheck · 初筛 4 场，验证 3 场。两阶段都须提高场景等权平均 mPSNR。</p></section>
 <section id="strategy"></section>
 <section><div class="line"><h2 id="title">视频回放</h2><small id="count"></small></div>
 <select id="samples" aria-label="样本"></select><div id="modes"></div>
@@ -63,7 +63,8 @@ labels.preview='启动试跑';
 const activityNames={solar:'SolarRenderer 生成',build:'构建场景',depth:'估深',perceive:'感知',h3_generate:'H3 生成',gpt_image:'GPT Image 生成',review:'分析与评测'};
 const tools={solar:'Solar · H3',image:'GPT Image',h3:'独立 H3'};
 const stage=k=>(k.startsWith('fixed_')?'固定组 · ':'')+(labels[k.replace(/^fixed_/,'')]||'进行中');
-const tally=x=>x?x[0]+'胜 '+x[1]+'平 '+x[2]+'负':'待评分';
+const db=x=>Number.isFinite(x)?x.toFixed(3):'—';
+const tally=x=>x?.length===6?db(x[4])+' dB ('+(x[5]>0?'+':'')+db(x[5])+')':x?x[0]+'胜 '+x[1]+'平 '+x[2]+'负':'待评分';
 const outcome=r=>r.solver?'方案 '+r.finalist.toUpperCase()+' 晋级':r.skipped?'初筛未过':r.solver===false?'验证未过':'待定';
 const vote=x=>x===1?'胜':x===0?'平':x===-1?'负':'—';
 const metric=x=>x?.[0]!=null&&x[1]!=null?x[0].toFixed(2)+' / '+x[1].toFixed(3):'—';
@@ -95,7 +96,7 @@ function drawStrategy(r){
    return '<div><b>第 '+(i+1)+' 轮提案</b>'+['vs_old','vs_parent'].map((n,j)=>
      '<span>对'+(j?'基线':'原策略')+'　'+tally(r.tests?.[n]?.draws[i])+'</span>').join('')+
      (k?'<button data-draw="'+i+'">同步回放</button>':'')+'</div>'
-  }).join('')+'</div><p class="sub">两轮均显示新策略的综合成绩。对每个对手至少一轮达到 2 胜且胜多于负，两轮都不能负多于胜。</p>';
+  }).join('')+'</div><p class="sub">两轮平均 mPSNR 须同时超过原策略和基线。</p>';
  }else html+='<div class="line"><small>本代不评，每 3 代评测一次</small>'+jump+'</div>';
  $('strategy').innerHTML=html;
 }
@@ -110,7 +111,7 @@ function render(){
  $('decision').className='pill '+(r.solver?'':r.solver===false?'lost':'wait');
  $('decision').textContent=outcome(r);
  $('stats').innerHTML=['discovery','experiment','validation'].map((s,i)=>'<div><small>'+stage(s)+'</small><b>'+
-  (i===2&&r.skipped?'跳过':r.rows.filter(t=>t.stage===s&&t.videos).length+' / '+[4,12,8][i])+'</b></div>').join('');
+  (i===2&&r.skipped?'跳过':r.rows.filter(t=>t.stage===s&&t.videos).length+' / '+[4,12,6][i])+'</b></div>').join('');
  $('results').textContent='A　'+tally(r.a)+'　 ·　 B　'+tally(r.b)+(r.validation?'　验证 '+tally(r.validation):'');
  $('tools').textContent='GPT Image × '+r.image+'　H3 × '+r.h3+
   (gen>=4&&data.full?'　新视角全帧':'')+'　已交付 '+r.rows.filter(t=>t.videos).length+' 条';
@@ -142,14 +143,15 @@ function rows(){return (groups[key]||[]).slice().sort((a,b)=>Object.keys(arm).in
 function sample(){
  const list=rows();
  const query=list[0].stage==='query';
- $('scoreNote').textContent='已见帧和留出帧均为 PSNR / SSIM。'+(query?'胜负按新策略对原策略 / 对基线排列。':'胜负相对基线。');
+ $('scoreNote').textContent='已见与插值为原视角 PSNR / SSIM。晋级只看留出机位 mPSNR（dB）。'+(query?'胜负按新策略对原策略 / 对基线排列。':'胜负相对基线。');
  const result=(t,i)=>query&&t.arm.startsWith('new')?vote(t.vs_old?.[i])+' / '+vote(t.vs_parent?.[i]):vote(i?t.outcome:t.vote);
+ for(const t of list)if(t.cams)$('scoreNote').textContent+=' '+arm[t.arm]+' '+Object.entries(t.cams).map(([k,v])=>'cam'+k+' '+db(v)).join(' · ')+'。';
  if(!list.some(t=>t.videos[mode]))mode=list[0].videos.findIndex(Boolean);
  if(current&&current!==signature())stop();
  $('modes').innerHTML=['机位 1','机位 2','机位 3','原视角'].map((v,i)=>'<button data-mode="'+i+'" aria-pressed="'+(i===mode)+'">'+v+'</button>').join('');
- $('scores').innerHTML='<table><thead><tr><th>方案</th><th>已见帧</th><th>留出帧</th><th>生成</th><th>综合</th></tr></thead><tbody>'+list.map(t=>
- '<tr><td>'+arm[t.arm]+'</td><td>'+metric(t.obs)+'</td><td>'+metric(t.temp)+'</td><td>'+result(t,0)+'</td><td>'+result(t,1)+'</td></tr>').join('')+'</tbody></table>';
- $('hint').textContent=(mode===3?'原始输入与重建 · 仅已见帧':'全场景固定机位 · 全时段')+' · '+list[0].clip;
+ $('scores').innerHTML='<table><thead><tr><th>方案</th><th>已见帧</th><th>插值</th><th>mPSNR</th><th>胜负</th></tr></thead><tbody>'+list.map(t=>
+ '<tr><td>'+arm[t.arm]+'</td><td>'+metric(t.obs)+'</td><td>'+metric(t.temp)+'</td><td>'+db(t.db)+'</td><td>'+result(t,1)+'</td></tr>').join('')+'</tbody></table>';
+ $('hint').textContent=(mode===3?'原始输入与重建 · 仅已见帧':'诊断机位 · 全时段 · 不计分')+' · '+list[0].clip;
  const preview=list[0].stage==='preview';
  $('scores').hidden=preview;
  if(preview)$('scoreNote').textContent='启动试跑 · 4DGS 独立渲染，不计入 G1 交付和评分。';
