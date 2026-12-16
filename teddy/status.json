@@ -1,6 +1,6 @@
 {
   "action": "review",
-  "at": 1797461475,
+  "at": 1797461662,
   "choice": "s040",
   "counts": [
     424,
@@ -281,16 +281,6 @@
   "phase": "thinking",
   "recent": [
     [
-      392,
-      "run",
-      true
-    ],
-    [
-      393,
-      "segment",
-      true
-    ],
-    [
       394,
       "run",
       true
@@ -329,8 +319,18 @@
       401,
       "record_primary_issue",
       true
+    ],
+    [
+      402,
+      "edit",
+      true
+    ],
+    [
+      403,
+      "run",
+      true
     ]
   ],
-  "steps": 397,
+  "steps": 399,
   "top": "s106"
 }
