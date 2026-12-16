@@ -1,6 +1,6 @@
 {
-  "action": "build",
-  "at": 1797413425,
+  "action": "review",
+  "at": 1797413611,
   "choice": "s004",
   "counts": [
     424,
@@ -18,14 +18,8 @@
       "train": 16.3622
     }
   ],
-  "phase": "gpu",
-  "recent": [
-    [
-      5,
-      "checkpoint",
-      true
-    ]
-  ],
-  "steps": 1,
+  "phase": "stopped",
+  "recent": [],
+  "steps": 0,
   "top": "s004"
 }
