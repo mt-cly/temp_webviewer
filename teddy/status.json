@@ -1,6 +1,6 @@
 {
-  "action": "build",
-  "at": 1797417236,
+  "action": "review",
+  "at": 1797417422,
   "choice": "s004",
   "counts": [
     424,
@@ -26,15 +26,15 @@
       "id": "s020",
       "play": true,
       "train": 16.4062
+    },
+    {
+      "id": "s033",
+      "play": false,
+      "train": 16.3638
     }
   ],
-  "phase": "cpu",
+  "phase": "thinking",
   "recent": [
-    [
-      23,
-      "record_primary_issue",
-      false
-    ],
     [
       24,
       "record_primary_issue",
@@ -79,8 +79,13 @@
       32,
       "run",
       true
+    ],
+    [
+      33,
+      "build",
+      true
     ]
   ],
-  "steps": 28,
+  "steps": 29,
   "top": "s020"
 }
