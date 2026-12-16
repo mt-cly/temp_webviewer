@@ -15,6 +15,10 @@ section{border-radius:16px;background:#fff;padding:15px;border:1px solid #dce7e6
 nav{overflow:auto;justify-content:flex-start;padding:12px 0 6px}nav button{flex:1 0 auto;min-width:76px;font-weight:700}nav small{display:block;color:inherit;font-weight:450}
 #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
 #stats div{background:#eff5f6;border-radius:10px;padding:10px}#stats b{display:block;font-size:17px}
+#lanes>div{margin:6px 0;padding:10px;background:#e7f6f0;border-radius:9px}
+#lanes>div+div{background:#ebf1fc}
+#lanes progress{width:100%;height:8px;accent-color:#09675d}
+#lanes>div+div progress{accent-color:#3261b2}
 #samples{width:100%;margin:12px 0 8px;min-width:0;font-size:16px;text-overflow:ellipsis}
 #modes{display:flex;gap:4px;margin-bottom:12px}#modes button{flex:1;padding:7px 2px;font-size:13px}
 #open{width:100%}#player{background:#091721;color:white;border-radius:12px;overflow:hidden}
@@ -42,7 +46,7 @@ table{width:100%;border-collapse:collapse;text-align:center;margin-top:10px;font
 <p id="msg" role="status"></p>
 <div id="body" hidden>
 <section><div class="line"><h2>进化谱系</h2><span id="phase" class="pill"></span></div>
-<nav id="gens"></nav><div id="stats"></div><div class="line"><b id="parent"></b><span id="decision" class="pill"></span></div>
+<nav id="gens"></nav><div id="stats"></div><div id="lanes"></div><div class="line"><b id="parent"></b><span id="decision" class="pill"></span></div>
 <p id="results"></p><div class="sub" id="tools"></div><p class="sub" id="activity"></p><p class="sub">DyCheck · 初筛 4 场，验证 3 场。两阶段都须提高场景等权平均 mPSNR。</p></section>
 <section id="strategy"></section>
 <section><div class="line"><h2 id="title">视频回放</h2><small id="count"></small></div>
@@ -60,6 +64,7 @@ const names={'5ede9767da':'鹦鹉','2142af8795':'蛇','270ed80c12':'鹅群','13a
 const labels={discovery:'发现问题',experiment:'算法初筛',validation:'最终验证',query:'策略对照',support:'新案例',prepare:'准备中',propose_candidates:'生成提案',diagnose:'归因',reflect:'复盘',revise_improver:'改进提案器',propose_query_arms:'生成对照',support_diagnose:'策略归因',paused:'已暂停',retrying:'重试中',done:'已完成',completed:'已完成'};
 const arm={base:'基线',a:'方案 A',b:'方案 B',challenger:'入围',old:'原策略',new:'新策略',old2:'原策略②',new2:'新策略②'};
 labels.preview='启动试跑';
+Object.assign(labels,{parallel_eval:'并行评测',pending:'等待开始',failed:'中断待恢复'});
 const activityNames={solar:'SolarRenderer 生成',build:'构建场景',depth:'估深',perceive:'感知',h3_generate:'H3 生成',gpt_image:'GPT Image 生成',review:'分析与评测'};
 const tools={solar:'Solar · H3',image:'GPT Image',h3:'独立 H3'};
 const stage=k=>(k.startsWith('fixed_')?'固定组 · ':'')+(labels[k.replace(/^fixed_/,'')]||'进行中');
@@ -100,8 +105,20 @@ function drawStrategy(r){
  }else html+='<div class="line"><small>本代不评，每 3 代评测一次</small>'+jump+'</div>';
  $('strategy').innerHTML=html;
 }
+function laneSummary(r){
+ const b=data.branches;
+ if(gen!==data.gen)return '';
+ if(!b?.solver||!b?.improver)return data.parallel_enabled?'<p class="sub">每 3 代评测 Improver，有入围方案时同步验证 Solver。</p>':'';
+ const count=k=>r.rows.filter(t=>t.stage===k&&t.videos).length;
+ const lane=(name,phase,n,total,details)=>'<div><div class="line"><b>'+name+'</b><b>'+n+' / '+total+'</b></div>'+
+  '<progress aria-label="'+name+'" max="'+total+'" value="'+n+'"></progress><small>'+stage(phase)+' · '+details+'</small></div>';
+ return lane('Solver · 最终验证',b.solver,count('validation'),6,'基线与入围方案')+
+  lane('Improver · 策略评测',b.improver,count('support')+count('query'),r.support+5*r.query,
+    '新案例 '+count('support')+'/'+r.support+'　对照 '+count('query')+'/'+5*r.query);
+}
 function render(){
  const r=data.rounds[gen-1];
+ $('lanes').innerHTML=laneSummary(r);
  $('phase').textContent='G'+data.gen+' · '+stage(data.phase);
  $('gens').innerHTML=data.rounds.map(x=>'<button aria-pressed="'+(x.n===gen)+'" data-n="'+x.n+'">G'+x.n+'<small>求解　'+outcome(x)+'</small><small>提案　'+impStatus(x)+'</small></button>').join('');
  const selected=$('gens').querySelector('[aria-pressed=true]');
