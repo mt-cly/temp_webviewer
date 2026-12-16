@@ -1,6 +1,6 @@
 {
-  "action": "review",
-  "at": 1797446223,
+  "action": "build",
+  "at": 1797446410,
   "choice": "s040",
   "counts": [
     424,
@@ -198,18 +198,8 @@
       "train": 16.5115
     }
   ],
-  "phase": "thinking",
+  "phase": "cpu",
   "recent": [
-    [
-      259,
-      "run",
-      true
-    ],
-    [
-      260,
-      "edit",
-      true
-    ],
     [
       261,
       "run",
@@ -249,8 +239,18 @@
       268,
       "record_primary_issue",
       true
+    ],
+    [
+      269,
+      "edit",
+      true
+    ],
+    [
+      270,
+      "run",
+      true
     ]
   ],
-  "steps": 264,
+  "steps": 266,
   "top": "s106"
 }
