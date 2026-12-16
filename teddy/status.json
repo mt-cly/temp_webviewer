@@ -1,6 +1,6 @@
 {
-  "action": "run",
-  "at": 1797417049,
+  "action": "build",
+  "at": 1797417236,
   "choice": "s004",
   "counts": [
     424,
@@ -28,13 +28,8 @@
       "train": 16.4062
     }
   ],
-  "phase": "gpu",
+  "phase": "cpu",
   "recent": [
-    [
-      22,
-      "run_command",
-      true
-    ],
     [
       23,
       "record_primary_issue",
@@ -79,8 +74,13 @@
       31,
       "run",
       false
+    ],
+    [
+      32,
+      "run",
+      true
     ]
   ],
-  "steps": 27,
+  "steps": 28,
   "top": "s020"
 }
