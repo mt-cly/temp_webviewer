@@ -43,7 +43,7 @@ table{width:100%;border-collapse:collapse;text-align:center;margin-top:10px;font
 <div id="body" hidden>
 <section><div class="line"><h2>进化谱系</h2><span id="phase" class="pill"></span></div>
 <nav id="gens"></nav><div id="stats"></div><div class="line"><b id="parent"></b><span id="decision" class="pill"></span></div>
-<p id="results"></p><p class="sub" id="tools"></p><p class="sub">初筛与验证均须至少 2 胜，且胜场多于负场。</p></section>
+<p id="results"></p><div class="sub" id="tools"></div><p class="sub" id="activity"></p><p class="sub">初筛与验证均须至少 2 胜，且胜场多于负场。</p></section>
 <section id="strategy"></section>
 <section><div class="line"><h2 id="title">视频回放</h2><small id="count"></small></div>
 <select id="samples" aria-label="样本"></select><div id="modes"></div>
@@ -59,6 +59,9 @@ const $=id=>document.getElementById(id);
 const names={'5ede9767da':'鹦鹉','2142af8795':'蛇','270ed80c12':'鹅群','13adaad9d9':'熊猫','562d173565':'猩猩','7053e4f41e':'水族箱','83daba503a':'滑雪','c1e8aeea45':'幼崽','8dcfb878a8':'兔子','3e1448b01c':'浣熊','ce9b015a5e':'水鸟','08c8450db7':'浴室'};
 const labels={discovery:'发现问题',experiment:'算法初筛',validation:'最终验证',query:'策略对照',support:'新案例',prepare:'准备中',propose_candidates:'生成提案',diagnose:'归因',reflect:'复盘',revise_improver:'改进提案器',propose_query_arms:'生成对照',support_diagnose:'策略归因',paused:'已暂停',retrying:'重试中',done:'已完成',completed:'已完成'};
 const arm={base:'基线',a:'方案 A',b:'方案 B',challenger:'入围',old:'原策略',new:'新策略',old2:'原策略②',new2:'新策略②'};
+labels.preview='启动试跑';
+const activityNames={solar:'SolarRenderer 生成',build:'构建场景',depth:'估深',perceive:'感知',h3_generate:'H3 生成',gpt_image:'GPT Image 生成',review:'分析与评测'};
+const tools={solar:'Solar · H3',image:'GPT Image',h3:'独立 H3'};
 const stage=k=>(k.startsWith('fixed_')?'固定组 · ':'')+(labels[k.replace(/^fixed_/,'')]||'进行中');
 const tally=x=>x?x[0]+'胜 '+x[1]+'平 '+x[2]+'负':'待评分';
 const outcome=r=>r.solver?'方案 '+r.finalist.toUpperCase()+' 晋级':r.skipped?'初筛未过':r.solver===false?'验证未过':'待定';
@@ -103,7 +106,7 @@ function render(){
  const selected=$('gens').querySelector('[aria-pressed=true]');
  if(selected)$('gens').scrollLeft=selected.offsetLeft-$('gens').offsetLeft-10;
  let last=data.rounds.slice(0,gen-1).reverse().find(x=>x.solver);
- $('parent').textContent='G'+gen+' 起点 · '+(last?'G'+last.n+' '+arm[last.finalist]:'初始版本');
+ $('parent').textContent='G'+gen+' 起点 · '+(last?'G'+last.n+' '+arm[last.finalist]:data.seed==='solar_4dgs'?'SolarRenderer → 4DGS':'初始版本');
  $('decision').className='pill '+(r.solver?'':r.solver===false?'lost':'wait');
  $('decision').textContent=outcome(r);
  $('stats').innerHTML=['discovery','experiment','validation'].map((s,i)=>'<div><small>'+stage(s)+'</small><b>'+
@@ -112,10 +115,13 @@ function render(){
  $('tools').textContent='GPT Image × '+r.image+'　H3 × '+r.h3+
   (gen>=4&&data.full?'　新视角全帧':'')+'　已交付 '+r.rows.filter(t=>t.videos).length+' 条';
  if(r.usage)$('tools').innerHTML='<table><thead><tr><th>生成工具</th><th>请求</th><th>成功</th><th>构建</th><th>交付引用</th></tr></thead><tbody>'+
-   ['image','h3'].map(k=>'<tr><td>'+(k==='image'?'GPT Image':'H3')+'</td>'+r.usage[k].map(n=>'<td>'+Number(n)+'</td>').join('')+'</tr>').join('')+
-   '</tbody></table><small>已交付 '+r.rows.filter(t=>t.videos).length+' 条'+(gen>=4&&data.full?' · 新视角全帧':'')+'</small>';
+   Object.keys(tools).filter(k=>r.usage[k]).map(k=>'<tr><td>'+tools[k]+'</td>'+r.usage[k].map(n=>'<td>'+Number(n)+'</td>').join('')+'</tr>').join('')+
+   '</tbody></table><small>已交付 '+r.rows.filter(t=>t.videos).length+' 条'+(data.full?' · 新视角全帧':'')+(r.usage.solar?' · Solar 按批次计数':'')+'</small>';
+ $('activity').textContent=Object.entries(activityNames).map(([k,v])=>{
+   const count=r.rows.filter(t=>t.activity===k).length;return count?v+'中 × '+count:'';
+ }).filter(Boolean).join('　');
  groups={};
- for(const t of r.rows.filter(x=>x.videos?.some(Boolean))){
+ for(const t of [...r.rows,...(gen===1?data.previews||[]:[])].filter(x=>x.videos?.some(Boolean))){
   const k=t.stage+'.'+t.clip;
   if(t.stage==='query'){
    for(const i of [0,1])if(t.arm==='base'||Number(t.arm.endsWith('2'))===i)(groups[k+'.'+i]??=[]).push(t);
@@ -123,9 +129,9 @@ function render(){
  }
  for(const [k,ts] of Object.entries(groups))if(k.startsWith('query.')&&ts.every(t=>t.arm==='base'))delete groups[k];
  drawStrategy(r);
- const order=['experiment','validation','discovery','support','query','fixed_experiment','fixed_validation','fixed_discovery'];
+ const order=['experiment','validation','discovery','support','query','fixed_experiment','fixed_validation','fixed_discovery','preview'];
  const keys=Object.keys(groups).sort((a,b)=>order.indexOf(groups[a][0].stage)-order.indexOf(groups[b][0].stage)||groups[b].length-groups[a].length||a.localeCompare(b));
- if(!keys.includes(key))key=keys[0]||'';
+ if(!keys.includes(key)||(!current&&key.startsWith('preview.')&&keys.some(k=>!k.startsWith('preview.'))))key=keys[0]||'';
  $('samples').replaceChildren(...keys.map(k=>{const t=groups[k][0];return new Option(stage(t.stage)+(t.stage==='query'?(k.endsWith('.1')?' ②':' ①'):'')+' · '+(names[t.clip]||t.clip)+' · '+groups[k].length+' 路',k)}));
  $('samples').value=key;$('title').textContent='G'+gen+' · 视频回放';$('count').textContent=keys.length+' 组';
  if(!keys.length){stop();for(const id of ['open','modes','samples','scores'])$(id).hidden=true;$('scoreNote').textContent='';$('hint').textContent='本代暂无回放，可切换到前一代。';return}
@@ -144,6 +150,9 @@ function sample(){
  $('scores').innerHTML='<table><thead><tr><th>方案</th><th>已见帧</th><th>留出帧</th><th>生成</th><th>综合</th></tr></thead><tbody>'+list.map(t=>
  '<tr><td>'+arm[t.arm]+'</td><td>'+metric(t.obs)+'</td><td>'+metric(t.temp)+'</td><td>'+result(t,0)+'</td><td>'+result(t,1)+'</td></tr>').join('')+'</tbody></table>';
  $('hint').textContent=(mode===3?'原始输入与重建 · 仅已见帧':'全场景固定机位 · 全时段')+' · '+list[0].clip;
+ const preview=list[0].stage==='preview';
+ $('scores').hidden=preview;
+ if(preview)$('scoreNote').textContent='启动试跑 · 4DGS 独立渲染，不计入 G1 交付和评分。';
 }
 const signature=()=>JSON.stringify([gen,key,mode,rows().map(t=>t.videos[mode])]);
 function seek(t){for(const v of movies)v.currentTime=t;$('time').textContent=t.toFixed(1)+' s';$('seek').value=t}
@@ -225,7 +234,7 @@ async function refresh(){
  if($('refresh').disabled)return;$('refresh').disabled=true;
  try{
   const res=await fetch('status.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error();
-  data=await res.json();if(!gen){const n=Number(new URLSearchParams(location.search).get('gen'));gen=data.rounds[n-1]?.n||data.gen}
+  data=await res.json();if(!data.rounds[gen-1]){const n=Number(new URLSearchParams(location.search).get('gen'));gen=data.rounds[n-1]?.n||data.gen}
   $('stamp').textContent='同步于 '+new Date(data.at*1000).toLocaleString('zh-CN',{hour12:false});
   $('body').hidden=false;$('msg').textContent=data.video_limit?'手机页视频容量已满，成绩继续同步。完整回放请看电脑端。':'';render();
  }catch{$('msg').textContent='同步失败，请稍后刷新。'}finally{$('refresh').disabled=false}
