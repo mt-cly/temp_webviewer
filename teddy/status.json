@@ -1,6 +1,6 @@
 {
-  "action": "build",
-  "at": 1797426613,
+  "action": "review",
+  "at": 1797426800,
   "choice": "s040",
   "counts": [
     424,
@@ -76,15 +76,15 @@
       "id": "s106",
       "play": true,
       "train": 17.0619
+    },
+    {
+      "id": "s115",
+      "play": false,
+      "train": 16.8327
     }
   ],
-  "phase": "gpu",
+  "phase": "thinking",
   "recent": [
-    [
-      105,
-      "run",
-      true
-    ],
     [
       106,
       "build",
@@ -129,8 +129,13 @@
       114,
       "run",
       true
+    ],
+    [
+      115,
+      "build",
+      true
     ]
   ],
-  "steps": 110,
+  "steps": 111,
   "top": "s106"
 }
