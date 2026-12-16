@@ -1,6 +1,6 @@
 {
   "action": "review",
-  "at": 1797452741,
+  "at": 1797452781,
   "choice": "s040",
   "counts": [
     424,
@@ -244,17 +244,12 @@
       ],
       "db": 13.1497,
       "id": "s325",
-      "play": false,
+      "play": true,
       "train": 16.5708
     }
   ],
   "phase": "thinking",
   "recent": [
-    [
-      317,
-      "record_primary_issue",
-      true
-    ],
     [
       318,
       "run",
@@ -299,8 +294,13 @@
       326,
       "record_primary_issue",
       false
+    ],
+    [
+      327,
+      "run_command",
+      false
     ]
   ],
-  "steps": 322,
+  "steps": 323,
   "top": "s106"
 }
