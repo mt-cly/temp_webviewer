@@ -1,6 +1,6 @@
 {
-  "action": "run",
-  "at": 1797541288,
+  "action": "build",
+  "at": 1797541474,
   "choice": "s1090",
   "counts": [
     424,
@@ -638,13 +638,8 @@
       "train": 16.6702
     }
   ],
-  "phase": "gpu",
+  "phase": "cpu",
   "recent": [
-    [
-      1090,
-      "build",
-      true
-    ],
     [
       1091,
       "run_command",
@@ -689,8 +684,13 @@
       1099,
       "build",
       false
+    ],
+    [
+      1100,
+      "run",
+      true
     ]
   ],
-  "steps": 1095,
+  "steps": 1096,
   "top": "s106"
 }
