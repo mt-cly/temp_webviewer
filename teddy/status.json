@@ -1,6 +1,6 @@
 {
-  "action": "build",
-  "at": 1797475545,
+  "action": "review",
+  "at": 1797475732,
   "choice": "s040",
   "counts": [
     424,
@@ -304,7 +304,7 @@
       ],
       "db": 13.2666,
       "id": "s440",
-      "play": true,
+      "play": false,
       "train": 16.5824
     },
     {
@@ -336,25 +336,20 @@
       "id": "s516",
       "play": true,
       "train": 16.5427
+    },
+    {
+      "cams": [
+        12.9548,
+        13.6693
+      ],
+      "db": 13.2289,
+      "id": "s547",
+      "play": false,
+      "train": 16.6094
     }
   ],
-  "phase": "cpu",
+  "phase": "thinking",
   "recent": [
-    [
-      537,
-      "run_command",
-      true
-    ],
-    [
-      538,
-      "record_primary_issue",
-      true
-    ],
-    [
-      539,
-      "run",
-      true
-    ],
     [
       540,
       "inspect",
@@ -389,8 +384,23 @@
       546,
       "run",
       true
+    ],
+    [
+      547,
+      "build",
+      true
+    ],
+    [
+      548,
+      "record_primary_issue",
+      false
+    ],
+    [
+      549,
+      "run_command",
+      false
     ]
   ],
-  "steps": 542,
+  "steps": 545,
   "top": "s106"
 }
