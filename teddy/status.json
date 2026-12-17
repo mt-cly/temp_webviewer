@@ -1,6 +1,6 @@
 {
   "action": "run",
-  "at": 1797523152,
+  "at": 1797523339,
   "choice": "s649",
   "counts": [
     424,
@@ -491,21 +491,6 @@
   "phase": "gpu",
   "recent": [
     [
-      905,
-      "record_primary_issue",
-      false
-    ],
-    [
-      906,
-      "record_primary_issue",
-      true
-    ],
-    [
-      907,
-      "record_primary_issue",
-      true
-    ],
-    [
       908,
       "run",
       true
@@ -539,8 +524,23 @@
       914,
       "record_primary_issue",
       true
+    ],
+    [
+      915,
+      "run",
+      false
+    ],
+    [
+      916,
+      "build",
+      false
+    ],
+    [
+      917,
+      "build",
+      false
     ]
   ],
-  "steps": 910,
+  "steps": 913,
   "top": "s106"
 }
