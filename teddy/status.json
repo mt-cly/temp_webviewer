@@ -1,6 +1,6 @@
 {
-  "action": "run",
-  "at": 1797501561,
+  "action": "build",
+  "at": 1797501748,
   "choice": "s649",
   "counts": [
     424,
@@ -458,13 +458,8 @@
       "train": 16.0976
     }
   ],
-  "phase": "gpu",
+  "phase": "cpu",
   "recent": [
-    [
-      801,
-      "run",
-      true
-    ],
     [
       802,
       "build",
@@ -509,8 +504,13 @@
       810,
       "run",
       false
+    ],
+    [
+      811,
+      "run",
+      true
     ]
   ],
-  "steps": 806,
+  "steps": 807,
   "top": "s106"
 }
