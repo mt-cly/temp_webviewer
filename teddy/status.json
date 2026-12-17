@@ -1,6 +1,6 @@
 {
   "action": "review",
-  "at": 1797515758,
+  "at": 1797516124,
   "choice": "s649",
   "counts": [
     424,
@@ -478,7 +478,7 @@
       "train": 16.5744
     }
   ],
-  "phase": "retry",
+  "phase": "thinking",
   "recent": [
     [
       872,
