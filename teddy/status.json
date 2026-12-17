@@ -1,6 +1,6 @@
 {
-  "action": "segment",
-  "at": 1797494199,
+  "action": "review",
+  "at": 1797494565,
   "choice": "s649",
   "counts": [
     424,
@@ -438,13 +438,8 @@
       "train": 16.5802
     }
   ],
-  "phase": "gpu",
+  "phase": "thinking",
   "recent": [
-    [
-      725,
-      "run_command",
-      true
-    ],
     [
       726,
       "run_command",
@@ -489,8 +484,13 @@
       734,
       "record_primary_issue",
       true
+    ],
+    [
+      735,
+      "segment",
+      true
     ]
   ],
-  "steps": 730,
+  "steps": 731,
   "top": "s106"
 }
