@@ -1,6 +1,6 @@
 {
-  "action": "review",
-  "at": 1797470248,
+  "action": "run_command",
+  "at": 1797470434,
   "choice": "s040",
   "counts": [
     424,
@@ -318,23 +318,8 @@
       "train": 16.6124
     }
   ],
-  "phase": "thinking",
+  "phase": "cpu",
   "recent": [
-    [
-      464,
-      "run_command",
-      true
-    ],
-    [
-      465,
-      "record_primary_issue",
-      false
-    ],
-    [
-      466,
-      "run_command",
-      false
-    ],
     [
       467,
       "run_command",
@@ -369,8 +354,23 @@
       473,
       "run",
       true
+    ],
+    [
+      474,
+      "record_primary_issue",
+      true
+    ],
+    [
+      475,
+      "run_command",
+      false
+    ],
+    [
+      476,
+      "run_command",
+      true
     ]
   ],
-  "steps": 469,
+  "steps": 472,
   "top": "s106"
 }
