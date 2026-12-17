@@ -1,6 +1,6 @@
 {
-  "action": "run",
-  "at": 1797540871,
+  "action": "review",
+  "at": 1797540914,
   "choice": "s1090",
   "counts": [
     424,
@@ -634,17 +634,12 @@
       ],
       "db": 13.263,
       "id": "s1090",
-      "play": false,
+      "play": true,
       "train": 16.6702
     }
   ],
-  "phase": "cpu",
+  "phase": "thinking",
   "recent": [
-    [
-      1083,
-      "run",
-      true
-    ],
     [
       1084,
       "record_primary_issue",
@@ -689,8 +684,13 @@
       1092,
       "record_primary_issue",
       true
+    ],
+    [
+      1093,
+      "run",
+      true
     ]
   ],
-  "steps": 1088,
+  "steps": 1089,
   "top": "s106"
 }
