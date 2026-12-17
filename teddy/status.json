@@ -1,7 +1,7 @@
 {
   "action": "review",
-  "at": 1797543939,
-  "choice": "s1090",
+  "at": 1797543978,
+  "choice": "s1130",
   "counts": [
     424,
     264
@@ -654,17 +654,12 @@
       ],
       "db": 13.7339,
       "id": "s1130",
-      "play": false,
+      "play": true,
       "train": 17.4735
     }
   ],
   "phase": "thinking",
   "recent": [
-    [
-      1121,
-      "build",
-      false
-    ],
     [
       1122,
       "build",
@@ -709,8 +704,13 @@
       1130,
       "build",
       true
+    ],
+    [
+      1131,
+      "checkpoint",
+      true
     ]
   ],
-  "steps": 1126,
+  "steps": 1127,
   "top": "s1130"
 }
