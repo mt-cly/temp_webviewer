@@ -1,6 +1,6 @@
 {
-  "action": "run",
-  "at": 1797488258,
+  "action": "build",
+  "at": 1797488445,
   "choice": "s649",
   "counts": [
     424,
@@ -401,11 +401,6 @@
   "phase": "cpu",
   "recent": [
     [
-      670,
-      "edit",
-      true
-    ],
-    [
       671,
       "run",
       false
@@ -449,8 +444,13 @@
       679,
       "run",
       false
+    ],
+    [
+      680,
+      "run",
+      true
     ]
   ],
-  "steps": 675,
+  "steps": 676,
   "top": "s106"
 }
