@@ -1,6 +1,6 @@
 {
   "action": "run",
-  "at": 1797471552,
+  "at": 1797471738,
   "choice": "s040",
   "counts": [
     424,
@@ -318,28 +318,8 @@
       "train": 16.6124
     }
   ],
-  "phase": "gpu",
+  "phase": "cpu",
   "recent": [
-    [
-      485,
-      "record_primary_issue",
-      false
-    ],
-    [
-      486,
-      "record_primary_issue",
-      true
-    ],
-    [
-      487,
-      "run_command",
-      true
-    ],
-    [
-      488,
-      "run_command",
-      true
-    ],
     [
       489,
       "run_command",
@@ -369,8 +349,28 @@
       494,
       "run",
       false
+    ],
+    [
+      495,
+      "run",
+      true
+    ],
+    [
+      496,
+      "build",
+      false
+    ],
+    [
+      497,
+      "build",
+      false
+    ],
+    [
+      498,
+      "build",
+      false
     ]
   ],
-  "steps": 490,
+  "steps": 494,
   "top": "s106"
 }
