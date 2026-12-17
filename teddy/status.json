@@ -1,6 +1,6 @@
 {
-  "action": "review",
-  "at": 1797540312,
+  "action": "build",
+  "at": 1797540499,
   "choice": "s919",
   "counts": [
     424,
@@ -628,13 +628,8 @@
       "train": 16.6204
     }
   ],
-  "phase": "thinking",
+  "phase": "gpu",
   "recent": [
-    [
-      1079,
-      "record_primary_issue",
-      false
-    ],
     [
       1080,
       "record_primary_issue",
@@ -679,8 +674,13 @@
       1088,
       "build",
       false
+    ],
+    [
+      1089,
+      "run",
+      true
     ]
   ],
-  "steps": 1084,
+  "steps": 1085,
   "top": "s106"
 }
