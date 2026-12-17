@@ -1,6 +1,6 @@
 {
-  "action": "review",
-  "at": 1797519964,
+  "action": "run",
+  "at": 1797520005,
   "choice": "s649",
   "counts": [
     424,
@@ -484,11 +484,11 @@
       ],
       "db": 13.2236,
       "id": "s885",
-      "play": false,
+      "play": true,
       "train": 16.5661
     }
   ],
-  "phase": "thinking",
+  "phase": "cpu",
   "recent": [
     [
       879,
