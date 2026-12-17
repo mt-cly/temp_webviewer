@@ -1,6 +1,6 @@
 {
   "action": "build",
-  "at": 1797526822,
+  "at": 1797527009,
   "choice": "s919",
   "counts": [
     424,
@@ -518,7 +518,7 @@
       "train": 16.3546
     }
   ],
-  "phase": "queued",
+  "phase": "cpu",
   "recent": [
     [
       944,
