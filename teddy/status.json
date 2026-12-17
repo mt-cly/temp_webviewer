@@ -1,6 +1,6 @@
 {
-  "action": "run",
-  "at": 1797492895,
+  "action": "review",
+  "at": 1797493081,
   "choice": "s649",
   "counts": [
     424,
@@ -438,18 +438,8 @@
       "train": 16.5802
     }
   ],
-  "phase": "cpu",
+  "phase": "thinking",
   "recent": [
-    [
-      709,
-      "record_primary_issue",
-      false
-    ],
-    [
-      710,
-      "record_primary_issue",
-      true
-    ],
     [
       711,
       "run",
@@ -489,8 +479,18 @@
       718,
       "run",
       false
+    ],
+    [
+      719,
+      "run",
+      false
+    ],
+    [
+      720,
+      "run",
+      false
     ]
   ],
-  "steps": 714,
+  "steps": 716,
   "top": "s106"
 }
