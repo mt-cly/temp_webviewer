@@ -1,6 +1,6 @@
 {
-  "action": "run",
-  "at": 1797631009,
+  "action": "review",
+  "at": 1797631195,
   "choice": "s1130",
   "counts": [
     424,
@@ -1258,23 +1258,8 @@
       "train": 17.474
     }
   ],
-  "phase": "gpu",
+  "phase": "thinking",
   "recent": [
-    [
-      2003,
-      "run",
-      false
-    ],
-    [
-      2004,
-      "edit",
-      true
-    ],
-    [
-      2005,
-      "run",
-      false
-    ],
     [
       2006,
       "record_primary_issue",
@@ -1309,8 +1294,23 @@
       2012,
       "edit",
       true
+    ],
+    [
+      2013,
+      "run",
+      false
+    ],
+    [
+      2014,
+      "run",
+      true
+    ],
+    [
+      2015,
+      "record_primary_issue",
+      true
     ]
   ],
-  "steps": 2008,
+  "steps": 2011,
   "top": "s1987"
 }
