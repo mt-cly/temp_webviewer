@@ -1,6 +1,6 @@
 {
   "action": "run",
-  "at": 1797556145,
+  "at": 1797556512,
   "choice": "s1130",
   "counts": [
     424,
@@ -758,7 +758,7 @@
       "train": 17.5044
     }
   ],
-  "phase": "queued",
+  "phase": "gpu",
   "recent": [
     [
       1263,
