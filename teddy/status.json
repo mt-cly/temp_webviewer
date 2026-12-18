@@ -1,6 +1,6 @@
 {
   "action": "review",
-  "at": 1797632354,
+  "at": 1797632541,
   "choice": "s1130",
   "counts": [
     424,
@@ -1271,16 +1271,6 @@
   "phase": "thinking",
   "recent": [
     [
-      2018,
-      "build",
-      false
-    ],
-    [
-      2019,
-      "build",
-      false
-    ],
-    [
       2020,
       "build",
       true
@@ -1319,8 +1309,18 @@
       2027,
       "record_primary_issue",
       true
+    ],
+    [
+      2028,
+      "run",
+      true
+    ],
+    [
+      2029,
+      "edit",
+      true
     ]
   ],
-  "steps": 2023,
+  "steps": 2025,
   "top": "s1987"
 }
