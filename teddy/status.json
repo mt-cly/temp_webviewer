@@ -1,6 +1,6 @@
 {
-  "action": "run",
-  "at": 1797563338,
+  "action": "build",
+  "at": 1797563524,
   "choice": "s1130",
   "counts": [
     424,
@@ -791,11 +791,6 @@
   "phase": "gpu",
   "recent": [
     [
-      1308,
-      "record_primary_issue",
-      true
-    ],
-    [
       1309,
       "edit",
       true
@@ -839,8 +834,13 @@
       1317,
       "edit",
       true
+    ],
+    [
+      1318,
+      "run",
+      true
     ]
   ],
-  "steps": 1313,
+  "steps": 1314,
   "top": "s1142"
 }
