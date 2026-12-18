@@ -1,6 +1,6 @@
 {
-  "action": "build",
-  "at": 1797633844,
+  "action": "review",
+  "at": 1797634030,
   "choice": "s1130",
   "counts": [
     424,
@@ -1266,15 +1266,15 @@
       "id": "s2020",
       "play": true,
       "train": 17.6281
+    },
+    {
+      "id": "s2044",
+      "play": false,
+      "train": 17.6086
     }
   ],
-  "phase": "gpu",
+  "phase": "thinking",
   "recent": [
-    [
-      2034,
-      "record_primary_issue",
-      true
-    ],
     [
       2035,
       "edit",
@@ -1319,8 +1319,13 @@
       2043,
       "run",
       true
+    ],
+    [
+      2044,
+      "build",
+      true
     ]
   ],
-  "steps": 2039,
+  "steps": 2040,
   "top": "s1987"
 }
