@@ -1,6 +1,6 @@
 {
-  "action": "review",
-  "at": 1797626216,
+  "action": "run",
+  "at": 1797626403,
   "choice": "s1130",
   "counts": [
     424,
@@ -1228,18 +1228,8 @@
       "train": 17.5268
     }
   ],
-  "phase": "thinking",
+  "phase": "gpu",
   "recent": [
-    [
-      1953,
-      "run",
-      true
-    ],
-    [
-      1954,
-      "build",
-      true
-    ],
     [
       1955,
       "record_primary_issue",
@@ -1279,8 +1269,18 @@
       1962,
       "record_primary_issue",
       false
+    ],
+    [
+      1963,
+      "record_primary_issue",
+      false
+    ],
+    [
+      1964,
+      "edit",
+      true
     ]
   ],
-  "steps": 1958,
+  "steps": 1960,
   "top": "s1954"
 }
