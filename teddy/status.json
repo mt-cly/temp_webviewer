@@ -1,6 +1,6 @@
 {
-  "action": "review",
-  "at": 1797566217,
+  "action": "build",
+  "at": 1797566403,
   "choice": "s1130",
   "counts": [
     424,
@@ -808,7 +808,7 @@
       "train": 17.474
     }
   ],
-  "phase": "thinking",
+  "phase": "cpu",
   "recent": [
     [
       1335,
