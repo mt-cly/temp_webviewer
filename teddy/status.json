@@ -1,6 +1,6 @@
 {
-  "action": "review",
-  "at": 1797615362,
+  "action": "run_command",
+  "at": 1797615402,
   "choice": "s1130",
   "counts": [
     424,
@@ -1144,11 +1144,11 @@
       ],
       "db": 13.8061,
       "id": "s1842",
-      "play": false,
+      "play": true,
       "train": 17.5289
     }
   ],
-  "phase": "thinking",
+  "phase": "cpu",
   "recent": [
     [
       1835,
