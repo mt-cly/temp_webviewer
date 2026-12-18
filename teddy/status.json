@@ -1,6 +1,6 @@
 {
-  "action": "review",
-  "at": 1797588526,
+  "action": "segment",
+  "at": 1797588714,
   "choice": "s1130",
   "counts": [
     424,
@@ -948,7 +948,7 @@
       "train": 17.5557
     }
   ],
-  "phase": "thinking",
+  "phase": "gpu",
   "recent": [
     [
       1550,
