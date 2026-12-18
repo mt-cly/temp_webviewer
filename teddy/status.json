@@ -1,6 +1,6 @@
 {
-  "action": "build",
-  "at": 1797569471,
+  "action": "review",
+  "at": 1797569657,
   "choice": "s1130",
   "counts": [
     424,
@@ -794,7 +794,7 @@
       ],
       "db": 13.7614,
       "id": "s1319",
-      "play": true,
+      "play": false,
       "train": 17.4526
     },
     {
@@ -826,20 +826,20 @@
       "id": "s1353",
       "play": true,
       "train": 17.4401
+    },
+    {
+      "cams": [
+        13.4266,
+        14.2497
+      ],
+      "db": 13.7424,
+      "id": "s1375",
+      "play": false,
+      "train": 17.4959
     }
   ],
-  "phase": "gpu",
+  "phase": "thinking",
   "recent": [
-    [
-      1365,
-      "run",
-      false
-    ],
-    [
-      1366,
-      "build",
-      false
-    ],
     [
       1367,
       "run",
@@ -879,8 +879,18 @@
       1374,
       "run",
       true
+    ],
+    [
+      1375,
+      "build",
+      true
+    ],
+    [
+      1376,
+      "run_command",
+      true
     ]
   ],
-  "steps": 1370,
+  "steps": 1372,
   "top": "s1142"
 }
