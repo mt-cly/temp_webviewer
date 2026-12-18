@@ -1,6 +1,6 @@
 {
   "action": "review",
-  "at": 1797627148,
+  "at": 1797627334,
   "choice": "s1130",
   "counts": [
     424,
@@ -1194,7 +1194,7 @@
       ],
       "db": 13.7899,
       "id": "s1910",
-      "play": true,
+      "play": false,
       "train": 17.544
     },
     {
@@ -1228,6 +1228,11 @@
       "train": 17.5268
     },
     {
+      "cams": [
+        13.5059,
+        14.3319
+      ],
+      "db": 13.8228,
       "id": "s1971",
       "play": false,
       "train": 17.4814
@@ -1235,21 +1240,6 @@
   ],
   "phase": "thinking",
   "recent": [
-    [
-      1962,
-      "record_primary_issue",
-      false
-    ],
-    [
-      1963,
-      "record_primary_issue",
-      false
-    ],
-    [
-      1964,
-      "edit",
-      true
-    ],
     [
       1965,
       "run",
@@ -1284,8 +1274,23 @@
       1971,
       "build",
       true
+    ],
+    [
+      1972,
+      "record_primary_issue",
+      false
+    ],
+    [
+      1973,
+      "record_primary_issue",
+      false
+    ],
+    [
+      1974,
+      "run",
+      true
     ]
   ],
-  "steps": 1967,
+  "steps": 1970,
   "top": "s1954"
 }
