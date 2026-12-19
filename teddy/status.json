@@ -1,6 +1,6 @@
 {
-  "action": "build",
-  "at": 1797698423,
+  "action": "review",
+  "at": 1797698610,
   "choice": "s1130",
   "counts": [
     424,
@@ -1526,15 +1526,15 @@
       "id": "s2567",
       "play": true,
       "train": 18.603
+    },
+    {
+      "id": "s2630",
+      "play": false,
+      "train": 18.5802
     }
   ],
-  "phase": "cpu",
+  "phase": "thinking",
   "recent": [
-    [
-      2620,
-      "run",
-      true
-    ],
     [
       2621,
       "record_primary_issue",
@@ -1579,8 +1579,13 @@
       2629,
       "run",
       true
+    ],
+    [
+      2630,
+      "build",
+      true
     ]
   ],
-  "steps": 2625,
+  "steps": 2626,
   "top": "s1987"
 }
