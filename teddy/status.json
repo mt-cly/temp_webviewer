@@ -1,6 +1,6 @@
 {
-  "action": "run_command",
-  "at": 1797707840,
+  "action": "review",
+  "at": 1797708026,
   "choice": "s1130",
   "counts": [
     424,
@@ -1548,18 +1548,8 @@
       "train": 18.6007
     }
   ],
-  "phase": "cpu",
+  "phase": "thinking",
   "recent": [
-    [
-      2724,
-      "build",
-      true
-    ],
-    [
-      2725,
-      "run_command",
-      false
-    ],
     [
       2726,
       "run_command",
@@ -1599,8 +1589,18 @@
       2733,
       "run_command",
       true
+    ],
+    [
+      2734,
+      "run_command",
+      true
+    ],
+    [
+      2735,
+      "read",
+      true
     ]
   ],
-  "steps": 2729,
+  "steps": 2731,
   "top": "s1987"
 }
