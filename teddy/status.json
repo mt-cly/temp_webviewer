@@ -1,6 +1,6 @@
 {
   "action": "build",
-  "at": 1797690691,
+  "at": 1797690877,
   "choice": "s1130",
   "counts": [
     424,
@@ -1508,7 +1508,7 @@
       "train": 18.5911
     }
   ],
-  "phase": "gpu",
+  "phase": "cpu",
   "recent": [
     [
       2547,
