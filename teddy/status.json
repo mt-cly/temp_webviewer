@@ -1,6 +1,6 @@
 {
-  "action": "review",
-  "at": 1797646334,
+  "action": "run",
+  "at": 1797646521,
   "choice": "s1130",
   "counts": [
     424,
@@ -1358,18 +1358,8 @@
       "train": 18.4162
     }
   ],
-  "phase": "thinking",
+  "phase": "gpu",
   "recent": [
-    [
-      2155,
-      "run_command",
-      true
-    ],
-    [
-      2156,
-      "read",
-      true
-    ],
     [
       2157,
       "record_primary_issue",
@@ -1409,8 +1399,18 @@
       2164,
       "build",
       false
+    ],
+    [
+      2165,
+      "build",
+      false
+    ],
+    [
+      2166,
+      "run",
+      false
     ]
   ],
-  "steps": 2160,
+  "steps": 2162,
   "top": "s1987"
 }
