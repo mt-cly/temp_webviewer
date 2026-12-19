@@ -1,6 +1,6 @@
 {
   "action": "review",
-  "at": 1797684422,
+  "at": 1797684609,
   "choice": "s1130",
   "counts": [
     424,
@@ -1491,11 +1491,6 @@
   "phase": "thinking",
   "recent": [
     [
-      2486,
-      "read",
-      true
-    ],
-    [
       2487,
       "run",
       true
@@ -1539,8 +1534,13 @@
       2495,
       "read",
       true
+    ],
+    [
+      2496,
+      "run",
+      true
     ]
   ],
-  "steps": 2491,
+  "steps": 2492,
   "top": "s1987"
 }
