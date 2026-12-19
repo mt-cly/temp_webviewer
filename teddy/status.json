@@ -1,6 +1,6 @@
 {
-  "action": "build",
-  "at": 1797690877,
+  "action": "run_command",
+  "at": 1797691063,
   "choice": "s1130",
   "counts": [
     424,
@@ -1474,7 +1474,7 @@
       ],
       "db": 13.5963,
       "id": "s2452",
-      "play": true,
+      "play": false,
       "train": 18.5789
     },
     {
@@ -1506,20 +1506,20 @@
       "id": "s2539",
       "play": true,
       "train": 18.5911
+    },
+    {
+      "cams": [
+        13.2846,
+        14.1225
+      ],
+      "db": 13.6061,
+      "id": "s2557",
+      "play": false,
+      "train": 18.5983
     }
   ],
   "phase": "cpu",
   "recent": [
-    [
-      2547,
-      "run",
-      true
-    ],
-    [
-      2548,
-      "record_primary_issue",
-      true
-    ],
     [
       2549,
       "run",
@@ -1559,8 +1559,18 @@
       2556,
       "run",
       true
+    ],
+    [
+      2557,
+      "build",
+      true
+    ],
+    [
+      2558,
+      "run_command",
+      true
     ]
   ],
-  "steps": 2552,
+  "steps": 2554,
   "top": "s1987"
 }
