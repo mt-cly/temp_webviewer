@@ -1,6 +1,6 @@
 {
-  "action": "run",
-  "at": 1797733501,
+  "action": "build",
+  "at": 1797733687,
   "choice": "s2907",
   "counts": [
     424,
@@ -1588,13 +1588,8 @@
       "train": 18.6556
     }
   ],
-  "phase": "cpu",
+  "phase": "gpu",
   "recent": [
-    [
-      2980,
-      "run",
-      true
-    ],
     [
       2981,
       "build",
@@ -1639,8 +1634,13 @@
       2989,
       "read",
       true
+    ],
+    [
+      2990,
+      "run",
+      true
     ]
   ],
-  "steps": 2985,
+  "steps": 2986,
   "top": "s1987"
 }
